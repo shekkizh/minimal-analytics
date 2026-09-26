@@ -1,0 +1,188 @@
+{
+  "measured_on": "2026-09-25",
+  "unit_tests": {
+    "command": "python3 -W error::ResourceWarning -m unittest discover -s tests",
+    "passed": 29
+  },
+  "storage": {
+    "kind": "synthetic storage only; no model or semantic validation",
+    "events": 1000000,
+    "cuts": 10000,
+    "generate_seconds": 1.645,
+    "ingest_seconds": 8.777,
+    "cut_seconds": 1.531,
+    "peak_rss_mib": 29.78,
+    "source_bytes": 189757689,
+    "database_bytes": 406974464,
+    "python": "3.14.7",
+    "platform": "Darwin",
+    "corpus_sha256": "e723936111da988c56f1c7f2d320a9f0796909d2c757bd7076844dd53c734bb9"
+  },
+  "source_adapter": {
+    "dataset": "Who&When",
+    "revision": "f4d2b6da464a826580e59b3a0eae15ea2d642d7c",
+    "traces": 184,
+    "events": 4223,
+    "logs_sha256": "a0e34abbc6c945d1d4d8dcfa237fdf85f8c00dba23a8f6ae2045a1f8013140e3",
+    "verified": "All local source hashes, normalization and decisive-event mappings revalidated; no model calls."
+  },
+  "pilots": {
+    "behavior": {
+      "events": 76,
+      "traces": 16,
+      "model_calls": 16,
+      "codex_version": "codex-cli 0.153.3",
+      "requested_model": null,
+      "resolved_model": null,
+      "source_config_sha256": "e4f54a4fcd8a38f64f4f9e8837ceff7e2fc1e1f78c5e2e576af62964a65b49f6",
+      "model_run_code_sha256": "ea1262164589079e345308f50db551948e2323dddb7026a0e502d43e84ba8c08",
+      "recheck_code_sha256": "e69da2cf4033c7fdb042b62275a31fe11804d9eb570cdcd1949c4b72669b7198",
+      "corpus_sha256": "05085315d088204780930db16a3b3db3dfdbfd7937e9d8c639c799e774076a35",
+      "cut_sha256": "f0f77863c497f26cb935923a4c47f05e32b29af6ad8f0a38cbd35ff51fbaf9f4",
+      "original_summary": {
+        "total_cuts": 16,
+        "done": 14,
+        "statuses": {
+          "done": 14,
+          "error": 2
+        },
+        "not_attempted": 0,
+        "cut_coverage": 0.875,
+        "findings": 14,
+        "unknowns": 8,
+        "complete": false,
+        "note": "Exact citations validated; semantic correctness is not established."
+      },
+      "rechecked_summary": {
+        "total_cuts": 16,
+        "done": 16,
+        "statuses": {
+          "done": 16
+        },
+        "not_attempted": 0,
+        "cut_coverage": 1.0,
+        "findings": 18,
+        "unknowns": 11,
+        "corrected_citations": 2,
+        "complete": true,
+        "note": "Exact citations validated; semantic correctness is not established.",
+        "new_model_calls": 0
+      },
+      "rechecked_scores": {
+        "true_positives": 18,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "case_coverage": 1.0,
+        "exact_case_accuracy": 1.0,
+        "attribution": {
+          "completed_failure_cases": 0,
+          "total_failure_cases": 0,
+          "exact_cases": 0,
+          "exact_single_event_accuracy": null,
+          "matching_candidate_events": 0,
+          "candidate_events": 0,
+          "gold_events": 0,
+          "candidate_event_precision": null,
+          "candidate_event_recall": null
+        },
+        "pairs": {
+          "total": 8,
+          "completed": 8,
+          "flipped": 0,
+          "flip_rate": 0.0,
+          "correct_stable": 8,
+          "correct_stable_rate": 1.0,
+          "complete_correct_stable_rate": 1.0
+        }
+      },
+      "usage": {
+        "input_tokens": 225690,
+        "cached_input_tokens": 36480,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8127,
+        "reasoning_output_tokens": 5157
+      },
+      "sum_attempt_seconds": 321.231
+    },
+    "who-when": {
+      "events": 44,
+      "traces": 3,
+      "model_calls": 4,
+      "codex_version": "codex-cli 0.153.3",
+      "requested_model": null,
+      "resolved_model": null,
+      "source_config_sha256": "3425c4a18c0e5e9b92734278a1492f1c91f0472b82e56b5b1f022d67e1856e93",
+      "model_run_code_sha256": "ea1262164589079e345308f50db551948e2323dddb7026a0e502d43e84ba8c08",
+      "recheck_code_sha256": "e69da2cf4033c7fdb042b62275a31fe11804d9eb570cdcd1949c4b72669b7198",
+      "corpus_sha256": "06a1389b5804d2666641836fbb2e01e834cc3d224cfec086c5edc71555e6c596",
+      "cut_sha256": "f0d168f3b7be05ed1ae6b70958dffec55b742199c8a362a35929e2c01ca53387",
+      "original_summary": {
+        "total_cuts": 4,
+        "done": 4,
+        "statuses": {
+          "done": 4
+        },
+        "not_attempted": 0,
+        "cut_coverage": 1.0,
+        "findings": 4,
+        "unknowns": 6,
+        "complete": true,
+        "note": "Exact citations validated; semantic correctness is not established."
+      },
+      "rechecked_summary": {
+        "total_cuts": 4,
+        "done": 4,
+        "statuses": {
+          "done": 4
+        },
+        "not_attempted": 0,
+        "cut_coverage": 1.0,
+        "findings": 4,
+        "unknowns": 6,
+        "corrected_citations": 0,
+        "complete": true,
+        "note": "Exact citations validated; semantic correctness is not established.",
+        "new_model_calls": 0
+      },
+      "rechecked_scores": {
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "case_coverage": 1.0,
+        "exact_case_accuracy": 1.0,
+        "attribution": {
+          "completed_failure_cases": 3,
+          "total_failure_cases": 3,
+          "exact_cases": 0,
+          "exact_single_event_accuracy": 0.0,
+          "matching_candidate_events": 3,
+          "candidate_events": 8,
+          "gold_events": 3,
+          "candidate_event_precision": 0.375,
+          "candidate_event_recall": 1.0
+        },
+        "pairs": {
+          "total": 0,
+          "completed": 0,
+          "flipped": 0,
+          "flip_rate": null,
+          "correct_stable": 0,
+          "correct_stable_rate": null,
+          "complete_correct_stable_rate": null
+        }
+      },
+      "usage": {
+        "input_tokens": 68489,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3946,
+        "reasoning_output_tokens": 1705
+      },
+      "sum_attempt_seconds": 132.507
+    }
+  }
+}
