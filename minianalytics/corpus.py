@@ -1,6 +1,7 @@
 """Stream JSONL into a searchable corpus; cuts are references, never summaries."""
 import hashlib
 import json
+import re
 import sqlite3
 from pathlib import Path
 
@@ -138,6 +139,86 @@ def payload(db, cut_id):
         events.append({**span, "agent_id": event["agent_id"], "role": event["role"],
                        "text": event["text"][span["start"]:span["end"]]})
     return {"cut_id": cut_id, "trace_id": row["trace_id"], "events": events}
+
+
+def search_context(db, data, query, chars):
+    """Return at most four source excerpts from this cut's trace, never labels.
+
+    Analyst text is converted to quoted FTS terms; it is never SQL or FTS syntax.
+    Search is selective, so a missing match is not evidence of absence.
+    """
+    if not 0 <= chars <= 12000:
+        raise ValueError("context chars must be between 0 and 12000")
+    terms = re.findall(r"\w+", query, flags=re.UNICODE)[:4]
+    manifest = {"query": query, "terms": terms, "events": [], "status": "no_search_terms",
+                "limited": False, "candidate_limit": 64}
+    if not terms or chars == 0:
+        if chars == 0:
+            manifest["status"] = "disabled"
+        return manifest
+    supplied = {}
+    for event in data["events"]:
+        supplied.setdefault(event["event_id"], []).append((event["start"], event["end"]))
+    expression = " OR ".join('"' + term + '"' for term in terms)
+    # A cut can contain many matching events. Allow those already supplied to be
+    # skipped without consuming the candidate budget for linked evidence.
+    rows = db.execute("""SELECT e.event_id,e.trace_id,e.agent_id,e.role,e.text
+      FROM search JOIN events e ON e.event_id=search.event_id
+      WHERE search MATCH ? AND e.trace_id=?
+      ORDER BY bm25(search),e.seq LIMIT ?""",
+      (expression, data["trace_id"], len(supplied) + manifest["candidate_limit"] + 1))
+    spent = 0
+    pattern = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(term) for term in terms) +
+                         r")(?!\w)", re.IGNORECASE)
+    candidates = 0
+    for row in rows:
+        text = row["text"]
+        match = next((m for m in pattern.finditer(text) if not any(
+            start <= m.start() and m.end() <= end for start, end in supplied.get(row["event_id"], []))), None)
+        if match is None:
+            continue
+        candidates += 1
+        if candidates > manifest["candidate_limit"]:
+            manifest["limited"] = True
+            break
+        grant = min(3000, chars - spent)
+        if grant <= 0 or len(manifest["events"]) == 4:
+            manifest["limited"] = True
+            break
+        start = max(0, match.start() - grant // 4)
+        end = min(len(text), start + grant)
+        start = max(0, end - grant)
+        manifest["events"].append({"event_id": row["event_id"], "start": start,
+                                   "end": end, "agent_id": row["agent_id"],
+                                   "role": row["role"], "text": text[start:end]})
+        spent += end - start
+    manifest["status"] = "selected" if manifest["events"] else "no_additional_evidence"
+    return manifest
+
+
+def validate_context(db, trace_id, manifest, chars):
+    """Recheck saved retrieval against the immutable corpus before using citations."""
+    if not isinstance(manifest, dict) or manifest.get("status") not in (
+            "selected", "no_additional_evidence", "no_search_terms", "disabled"):
+        raise ValueError("Invalid saved context status")
+    events = manifest.get("events")
+    if (not isinstance(events, list) or len(events) > 4 or
+            any(not isinstance(e, dict) or not isinstance(e.get("text"), str) for e in events) or
+            sum(len(e["text"]) for e in events) > chars):
+        raise ValueError("Saved context exceeds budget")
+    if bool(events) != (manifest["status"] == "selected"):
+        raise ValueError("Saved context status disagrees with events")
+    for event in events:
+        if not isinstance(event, dict) or set(event) != {"event_id", "start", "end", "agent_id", "role", "text"}:
+            raise ValueError("Invalid saved context event")
+        row = db.execute("SELECT trace_id,agent_id,role,text FROM events WHERE event_id=?",
+                         (event["event_id"],)).fetchone()
+        if (row is None or row["trace_id"] != trace_id or
+                row["agent_id"] != event["agent_id"] or row["role"] != event["role"] or
+                type(event["start"]) is not int or type(event["end"]) is not int or
+                not 0 <= event["start"] < event["end"] <= len(row["text"]) or
+                row["text"][event["start"]:event["end"]] != event["text"]):
+            raise ValueError("Saved context does not match same-trace source")
 
 
 def validate_evidence(result, data):

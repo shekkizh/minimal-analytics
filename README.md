@@ -31,8 +31,12 @@ python3 -m minianalytics score data/behavior.sqlite --output runs/behavior-v1 \
 ```
 
 This calls Codex and consumes usage. `--limit` caps **additional cuts attempted per
-invocation**, not tokens or cost. The default is 10 cuts, two workers, and a
-180-second timeout per worker. Failures remain visible and can be retried by
+invocation**, not tokens or cost. Each cut can make one initial call and at most
+one context follow-up, so `--limit N` permits at most `2N` Codex calls. The default
+is 10 cuts, two workers, a 180-second timeout per call, and up to 12,000 retrieved
+source characters per cut (four excerpts of at most 3,000 each). The accepted
+range is 0–12,000; `--context-chars 0` disables follow-ups. Failures remain
+visible and can be retried by
 repeating the same command. Successful cuts are skipped. Changed code, prompts,
 model, or cut boundaries require a new output directory.
 
@@ -78,14 +82,21 @@ python3 -m minianalytics search data/behavior.sqlite 'upload OR permission'
 python3 -m minianalytics event data/behavior.sqlite EVENT_ID
 ```
 
-Output: `findings: [{kind, claim, evidence: [{event_id, start, end, quote}]}]`
-and `unknowns: [string]`. Every quote must occur verbatim in the supplied window.
+Output: `findings: [{kind, claim, evidence: [{event_id, start, end, quote}]}]`,
+`unknowns: [string]`, and `context_query: string`. An analyst can request one
+same-trace search with a plain query; the harness converts up to four terms into a
+parameterized FTS lookup and supplies up to four raw excerpts within the character
+budget. A second call then produces consolidated findings. The first pass is
+provisional. A no-hit or limited lookup remains an unknown, not a clean negative.
+Every quote must occur verbatim in source actually supplied to that pass.
 If offsets are wrong but the quote occurs exactly once in the supplied excerpts
 of the cited event, the harness corrects the offsets and records the correction
 in the stored job result. The original `final.json` stays unchanged. Missing or
 ambiguous quotes reject the entire attempt. This checks provenance only,
-**not semantic entailment**. Cross-window conclusions are not inferred by the
-current reducer; it deduplicates only matching claims with the same evidence.
+**not semantic entailment**. The reducer does not infer cross-window conclusions;
+it deduplicates only matching claims with the same evidence. Lexical retrieval can
+miss related events with different wording, and one follow-up cannot resolve every
+long-distance dependency.
 
 ## Inspect and iterate
 
@@ -94,6 +105,8 @@ runs/<experiment>/
   config.json             corpus/cut/code hashes, exact prompts, requested model
   state.sqlite            per-cut status, attempt count, results, errors
   attempts/<cut>/<n>/      prompt, schema, Codex events, stderr, final, usage/timing
+  attempts/<cut>/<n>/context.json   requested query and retrieved source excerpts
+  attempts/<cut>/<n>/followup/      second call artifacts when source was retrieved
   findings.jsonl          findings with exact citations, trace and cut IDs
   summary.json            completed/failed/unattempted cut coverage
   scores.json             optional evaluation against separate labels
@@ -114,7 +127,8 @@ python3 -m minianalytics score data/behavior.sqlite \
   --output runs/behavior-rechecked --gold data/behavior/gold.json
 ```
 
-Rechecking makes no model calls and preserves the source run. Its output is a new
+Rechecking makes no model calls, verifies saved retrieved excerpts against the
+same-trace corpus, and preserves the source run. Its output is a new
 evaluation snapshot, not a resumable model run. Missing/failed original attempts
 remain errors; unattempted cuts remain uncovered. Do not confuse a validator
 improvement with an improvement in the model's generations.
@@ -143,7 +157,8 @@ SQLite/FTS and retained artifacts still consume disk proportional to input and w
 Millions of events are a storage/scheduling target; millions of **semantic analyses**
 are not claimed as tested. See [the design](docs/DESIGN.md) for future swarms that
 propose cuts, retrieve connected evidence, independently verify claims, and audit
-unselected data. Current fixed windows deliberately expose boundary failures.
+unselected data. The bounded lexical follow-up can bridge some fixed-window
+boundaries; it does not establish exhaustive cross-window analysis.
 
 Codex runs in a fresh empty working directory with shell/apps/plugins/browser tools
 disabled and a read-only sandbox. **Read-only does not hide host files.** This local

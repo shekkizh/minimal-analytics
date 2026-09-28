@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from .codex import validate_result
-from .corpus import connect, encode, payload, validate_evidence
+from .corpus import connect, encode, payload, validate_context, validate_evidence
 from .runner import completed_traces, export
 
 
@@ -24,12 +24,36 @@ def recheck(corpus, source_run, output):
         for row in original.execute("SELECT * FROM jobs"):
             attempt = source / "attempts" / row["cut_id"] / str(row["attempts"])
             try:
-                run = json.loads((attempt / "run.json").read_text())
-                if run["returncode"] != 0 or run["timed_out"]:
-                    raise ValueError("Original model process did not complete successfully")
-                result = validate_result(json.loads((attempt / "final.json").read_text()))
+                def checked_result(folder):
+                    run = json.loads((folder / "run.json").read_text())
+                    if run["returncode"] != 0 or run["timed_out"]:
+                        raise ValueError("Original model process did not complete successfully")
+                    return validate_result(json.loads((folder / "final.json").read_text()))
+
+                first = checked_result(attempt)
                 data = payload(db, row["cut_id"])
-                validate_evidence(result, data)
+                validate_evidence(first, data)
+                result = first
+                query = first.get("context_query", "").strip()
+                if query:
+                    manifest = json.loads((attempt / "context.json").read_text())
+                    if manifest.get("query") != query:
+                        raise ValueError("Saved context query differs from first-pass request")
+                    validate_context(db, data["trace_id"], manifest, config.get("context_chars", 0))
+                    if manifest["events"]:
+                        result = checked_result(attempt / "followup")
+                        validate_evidence(result, {"events": data["events"] + manifest["events"]})
+                        if result.get("context_query", "").strip():
+                            result["unknowns"].append("Further context requested after the one allowed follow-up; unresolved.")
+                    else:
+                        result["unknowns"].append(
+                            "Context request returned no additional source evidence; this is not evidence of absence.")
+                    if manifest["limited"]:
+                        result["unknowns"].append(
+                            "Context search hit its retrieval limit; relevant source may remain unseen.")
+                    result["context"] = {"query": query, "status": manifest["status"],
+                                         "limited": manifest["limited"],
+                                         "returned_events": len(manifest["events"])}
                 for finding in result["findings"]:
                     finding.update(trace_id=data["trace_id"], cut_id=data["cut_id"])
                 state.execute("INSERT INTO jobs VALUES(?,?, 'done',?,?,NULL,?)", (

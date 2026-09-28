@@ -13,6 +13,12 @@ identity, job locking, failure retry ordering, subprocess output and descendant
 timeout termination, incomplete scoring, attribution, and offline rechecking.
 Tests use a fake Codex executable; the following pilots used the real CLI.
 
+On 2026-09-28, the linked-context change passed 35 offline tests, including a
+same-trace cross-window citation, bounded retrieval, no-hit handling, interrupted
+follow-up retry, and replay of saved source excerpts. No live Codex run was made
+for this change. The pilots below predate linked retrieval and do not measure its
+semantic benefit or cost.
+
 ## Live Codex pilots
 
 Both pilots used two workers and a 120-second timeout per call. No model override
@@ -84,7 +90,7 @@ configured worker windows. Hardware and filesystem caching affect timings.
 
 ## Remaining research
 
-Adaptive cutting, cross-agent joins, independent semantic verification, selection
+Broader adaptive cutting, cross-agent joins, independent semantic verification, selection
 audits, and distributed swarm coordination are design proposals in [DESIGN.md](DESIGN.md),
 not implemented capabilities. The next meaningful experiment is to hold decisive
 evidence fixed while varying narrative, distance and cut boundaries, and measure

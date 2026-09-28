@@ -10,12 +10,15 @@ unknown behaviors or access to a model's internal intent.
 
 ## Implemented kernel
 
-JSONL → SQLite events + FTS → exact source cuts → bounded Codex workers → validated
-citations + durable findings → withheld-label scoring.
+JSONL → SQLite events + FTS → exact source cuts → bounded Codex workers → optional
+same-trace lookup and one follow-up → validated citations + durable findings →
+withheld-label scoring.
 
 The corpus preserves raw text. A cut is a list of `(event_id,start,end)` references;
 it is deterministic and content-addressed. Each independent analyst sees the
-question and only those excerpts. The local coordinator manages concurrency and
+question and only those excerpts. It can request one plain-term lookup within the
+same trace; the coordinator returns at most four raw excerpts and allows one final
+consolidation call. The local coordinator manages concurrency and
 attempt artifacts; it does not ask the subject agent to summarize itself. All cuts
 are eligible, with no model relevance filter that could silently remove evidence.
 
@@ -23,6 +26,9 @@ Each output distinguishes an evidence-supported claim from missing context. Exac
 citations are mechanically validated; the current evaluator tests selected labels
 and event attribution. Neither operation proves the model's broader explanation.
 The current reducer only deduplicates identical evidence, preserving disagreements.
+Lexical search is selective and may miss distant dependencies. No-hit requests are
+recorded as unresolved context, and saved excerpts are checked against the corpus
+when rechecking without inference.
 
 The design borrows minimal-eval's separation of harness, agent, task and verification.
 It deliberately avoids an orchestration framework, vector service, cloud deployment,
@@ -53,9 +59,8 @@ web UI, or autonomous recursive agent spawning in this initial research kernel.
    Store selection probabilities if estimating prevalence; report sample uncertainty.
 
 These are next experiments, not hidden functionality in the current implementation.
-The next interface addition would be `requests: [{event_ids, question}]` in worker
-output, with host-side budgeted resolution and a new immutable attempt. Then compare
-fixed windows, adaptive cuts, and independent verification on the same held-out data.
+The implemented one-query follow-up is a narrow step toward adaptive cuts. Compare
+it with fixed windows and independent verification on the same held-out data.
 
 ## Scaling without an enormous framework
 

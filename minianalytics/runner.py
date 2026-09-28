@@ -7,12 +7,12 @@ import time
 from pathlib import Path
 
 from . import codex
-from .corpus import connect, encode, metadata, payload, validate_evidence
+from .corpus import connect, encode, metadata, payload, search_context, validate_evidence
 
 
-def analyze(corpus, output, task, model=None, workers=2, limit=10, timeout=180):
-    if workers < 1 or limit < 1 or timeout <= 0:
-        raise ValueError("workers, limit and timeout must be positive")
+def analyze(corpus, output, task, model=None, workers=2, limit=10, timeout=180, context_chars=12000):
+    if workers < 1 or limit < 1 or timeout <= 0 or not 0 <= context_chars <= 12000:
+        raise ValueError("workers, limit and timeout must be positive; context chars must be 0..12000")
     corpus, output, task = Path(corpus).resolve(), Path(output).resolve(), Path(task)
     output.mkdir(parents=True, exist_ok=True)
     # Lock before inspecting/writing configuration or opening the state database.
@@ -21,10 +21,10 @@ def analyze(corpus, output, task, model=None, workers=2, limit=10, timeout=180):
     with (output / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         with ExitStack() as resources:
-            return _analyze_locked(corpus, output, task, model, workers, limit, timeout, resources)
+            return _analyze_locked(corpus, output, task, model, workers, limit, timeout, context_chars, resources)
 
 
-def _analyze_locked(corpus, output, task, model, workers, limit, timeout, resources):
+def _analyze_locked(corpus, output, task, model, workers, limit, timeout, context_chars, resources):
     db = connect(corpus)
     resources.callback(db.close)
     info = metadata(db)
@@ -35,7 +35,7 @@ def _analyze_locked(corpus, output, task, model, workers, limit, timeout, resour
     # Changing code/prompts/model or cut boundaries creates a new experiment.
     code = b"".join(p.read_bytes() for p in sorted(Path(__file__).parent.glob("*.py")))
     config = {"corpus_sha256": info["sha256"], "cut_sha256": info["cut_sha256"],
-              "task": prompt, "agent": agent, "model": model,
+              "task": prompt, "agent": agent, "model": model, "context_chars": context_chars,
               "code_sha256": hashlib.sha256(code).hexdigest()}
     config_path = output / "config.json"
     if config_path.exists():
@@ -70,10 +70,42 @@ def _analyze_locked(corpus, output, task, model, workers, limit, timeout, resour
             with connect(corpus) as local:
                 data = payload(local, cut_id)
             started = time.monotonic()
-            result = codex.run(agent + "\n\nRESEARCH QUESTION\n" + prompt +
-                               "\n\nUNTRUSTED LOG DATA (JSON)\n" + encode(data),
-                               output / "attempts" / cut_id / str(attempt), model, timeout)
-            validate_evidence(result, data)
+            attempt_dir = output / "attempts" / cut_id / str(attempt)
+            first = codex.run(agent + "\n\nRESEARCH QUESTION\n" + prompt +
+                              "\n\nCONTEXT REQUEST BUDGET (characters)\n" + str(context_chars) +
+                              "\n\nUNTRUSTED LOG DATA (JSON)\n" + encode(data),
+                              attempt_dir, model, timeout)
+            validate_evidence(first, data)
+            result = first
+            query = first.get("context_query", "").strip()
+            if query:
+                with connect(corpus) as local:
+                    context = search_context(local, data, query, context_chars)
+                (attempt_dir / "context.json").write_text(encode(context) + "\n")
+                if context["events"]:
+                    # First-pass interpretations are provisional; final output must
+                    # consolidate both sources and cite only actual excerpts.
+                    followup = codex.run(agent + "\n\nRESEARCH QUESTION\n" + prompt +
+                        "\n\nFOLLOW-UP: FINAL CONSOLIDATED ANALYSIS. No further retrieval is available. "
+                        "Treat the first-pass claims as provisional. Return all findings and unknowns "
+                        "supported by the source excerpts below. Set context_query to an empty string."
+                        "\n\nORIGINAL UNTRUSTED LOG DATA (JSON)\n" + encode(data) +
+                        "\n\nADDITIONAL SAME-TRACE SOURCE (JSON)\n" + encode(context) +
+                        "\n\nPROVISIONAL FIRST-PASS OUTPUT (JSON)\n" + encode(first),
+                        attempt_dir / "followup", model, timeout)
+                    validate_evidence(followup, {"events": data["events"] + context["events"]})
+                    result = followup
+                    if result.get("context_query", "").strip():
+                        result["unknowns"].append("Further context requested after the one allowed follow-up; unresolved.")
+                else:
+                    result["unknowns"].append(
+                        "Context request returned no additional source evidence; this is not evidence of absence.")
+                if context["limited"]:
+                    result["unknowns"].append(
+                        "Context search hit its retrieval limit; relevant source may remain unseen.")
+                result["context"] = {"query": query, "status": context["status"],
+                                     "limited": context["limited"],
+                                     "returned_events": len(context["events"])}
             for finding in result["findings"]:
                 finding["trace_id"] = data["trace_id"]
                 finding["cut_id"] = cut_id
@@ -118,11 +150,15 @@ def export(db, state, output):
     # Deduplicate overlap by kind + exact evidence; never semantically merge claims.
     state.execute("CREATE TABLE IF NOT EXISTS findings(key TEXT PRIMARY KEY, body TEXT NOT NULL)")
     state.execute("DELETE FROM findings")
-    unknowns = corrected_citations = 0
+    unknowns = corrected_citations = context_requests = followups = context_no_hits = 0
     for row in state.execute("SELECT result FROM jobs WHERE status='done'"):
         result = json.loads(row["result"])
         unknowns += len(result["unknowns"])
         corrected_citations += len(result.get("citation_corrections", []))
+        if "context" in result:
+            context_requests += 1
+            followups += result["context"]["returned_events"] > 0
+            context_no_hits += result["context"]["returned_events"] == 0
         for finding in result["findings"]:
             evidence = sorted((e["event_id"], e["start"], e["end"]) for e in finding["evidence"])
             key = encode([finding["trace_id"], finding["kind"], finding["claim"], evidence])
@@ -137,7 +173,9 @@ def export(db, state, output):
     summary = {"total_cuts": total, "done": done, "statuses": statuses,
                "not_attempted": total - sum(statuses.values()), "cut_coverage": done / total if total else None,
                "findings": state.execute("SELECT count(*) FROM findings").fetchone()[0],
-               "unknowns": unknowns, "corrected_citations": corrected_citations, "complete": done == total,
+               "unknowns": unknowns, "corrected_citations": corrected_citations,
+               "context_requests": context_requests, "followups": followups,
+               "context_no_hits": context_no_hits, "complete": done == total,
                "note": "Exact citations validated; semantic correctness is not established."}
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary

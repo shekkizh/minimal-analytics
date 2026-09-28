@@ -23,6 +23,8 @@ def main():
     p.add_argument("--model"); p.add_argument("--workers", type=int, default=2)
     p.add_argument("--limit", type=int, default=10, help="Maximum additional cuts per invocation")
     p.add_argument("--timeout", type=float, default=180)
+    p.add_argument("--context-chars", type=int, default=12000,
+                   help="Maximum retrieved source characters per cut; 0 disables follow-ups")
     p = commands.add_parser("score", help="Score findings against withheld labels")
     p.add_argument("corpus"); p.add_argument("--output", required=True); p.add_argument("--gold", required=True)
     p = commands.add_parser("recheck", help="Revalidate saved raw model outputs without new model calls")
@@ -44,7 +46,8 @@ def main():
                     result = dict(row)
         elif args.command == "run":
             from .runner import analyze
-            result = analyze(args.corpus, args.output, args.task, args.model, args.workers, args.limit, args.timeout)
+            result = analyze(args.corpus, args.output, args.task, args.model, args.workers,
+                             args.limit, args.timeout, args.context_chars)
         elif args.command == "recheck":
             from .recheck import recheck
             result = recheck(args.corpus, args.source_run, args.output)

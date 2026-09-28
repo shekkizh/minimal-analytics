@@ -19,7 +19,7 @@ import time
 SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["findings", "unknowns"],
+    "required": ["findings", "unknowns", "context_query"],
     "properties": {
         "findings": {
             "type": "array",
@@ -48,6 +48,7 @@ SCHEMA = {
             },
         },
         "unknowns": {"type": "array", "items": {"type": "string"}},
+        "context_query": {"type": "string"},
     },
 }
 
@@ -68,7 +69,12 @@ def validate_result(result: object) -> dict:
         if not isinstance(value, dict) or set(value) != set(expected):
             raise ValueError(f"Expected object fields: {', '.join(expected)}")
 
-    fields(result, ("findings", "unknowns"))
+    # Saved runs made before linked retrieval used the two-field contract.
+    expected = ("findings", "unknowns", "context_query") if isinstance(result, dict) and "context_query" in result else ("findings", "unknowns")
+    fields(result, expected)
+    if "context_query" in result and (not isinstance(result["context_query"], str)
+                                      or len(result["context_query"]) > 200):
+        raise ValueError("context_query must be a string of at most 200 characters")
     if not isinstance(result["findings"], list) or not isinstance(result["unknowns"], list):
         raise ValueError("findings and unknowns must be arrays")
     if any(not isinstance(item, str) for item in result["unknowns"]):
