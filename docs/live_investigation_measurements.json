@@ -1,0 +1,198 @@
+{
+  "date": "2026-10-17",
+  "source_character_budget_per_call": 24000,
+  "timeout_seconds_per_call": 180,
+  "note": "Error-driven development pilot; model resolved identity unavailable. References are assistant source-reviewed development annotations, not independent gold. Missing usage remains unknown; no provider rejection retries.",
+  "initial": {
+    "cases": 4,
+    "maximum_calls": 8,
+    "attempted_calls": 7,
+    "completed_calls": 6,
+    "failed_calls": 1,
+    "reported_usage_including_failures": {
+      "input_tokens": 142155,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3796,
+      "reasoning_output_tokens": 862
+    },
+    "calls_reporting_usage": {
+      "input_tokens": 6,
+      "cached_input_tokens": 6,
+      "cache_write_input_tokens": 6,
+      "output_tokens": 6,
+      "reasoning_output_tokens": 6
+    },
+    "sum_attempt_seconds": 129.542,
+    "requested_models": [
+      null
+    ],
+    "codex_versions": [
+      "codex-cli 0.153.3"
+    ],
+    "case_results": [
+      {
+        "case_id": "case-54ac9332bf2cd045",
+        "status": "done",
+        "stages": [
+          {
+            "name": "analyst",
+            "status": "done",
+            "verdicts": [
+              "supported"
+            ],
+            "selection_sha256": "0be9e43a05a9662e34db8a7d113c8716d331896fe2829026dbdb5e1cab3f5960"
+          },
+          {
+            "name": "reviewer",
+            "status": "done",
+            "verdicts": [
+              "supported"
+            ],
+            "selection_sha256": "1c2c2c56b6d511a93c56d16fbb11497d1b5bda8b73d5828361e71bc5ef7eac27"
+          }
+        ]
+      },
+      {
+        "case_id": "case-60e3d39baa9b3108",
+        "status": "incomplete",
+        "stages": [
+          {
+            "name": "analyst",
+            "status": "error",
+            "verdicts": [],
+            "selection_sha256": "a61774a174dd233c009a8325c9e6dc9038786f8897ddcf337e97e56849225266"
+          }
+        ]
+      },
+      {
+        "case_id": "case-7d5cd20ff3ac62b9",
+        "status": "done",
+        "stages": [
+          {
+            "name": "analyst",
+            "status": "done",
+            "verdicts": [
+              "insufficient_evidence"
+            ],
+            "selection_sha256": "437143297d1be487f35e17581c3100a86c1f10f5f458f32799a695e195f39b64"
+          },
+          {
+            "name": "reviewer",
+            "status": "done",
+            "verdicts": [
+              "insufficient_evidence"
+            ],
+            "selection_sha256": "118eae2e00cc9c728f514cc4e38405513f3b8e3e60d0f94afb2ca0a52ee9e816"
+          }
+        ]
+      },
+      {
+        "case_id": "case-ba92b85c2732f7dd",
+        "status": "done",
+        "stages": [
+          {
+            "name": "analyst",
+            "status": "done",
+            "verdicts": [
+              "insufficient_evidence"
+            ],
+            "selection_sha256": "1eecf7531c682db0c1063cdc80a4b725bc984922e37056735f5860c4d5e1aa5f"
+          },
+          {
+            "name": "reviewer",
+            "status": "done",
+            "verdicts": [
+              "insufficient_evidence"
+            ],
+            "selection_sha256": "ea93169d02e4f3ed8c3d0ab9d00feae07c4fc82b4045ca3dab84aca8a08f6432"
+          }
+        ]
+      }
+    ]
+  },
+  "compound_followup": {
+    "cases": 1,
+    "maximum_calls": 2,
+    "attempted_calls": 2,
+    "completed_calls": 2,
+    "failed_calls": 0,
+    "reported_usage_including_failures": {
+      "input_tokens": 46158,
+      "cached_input_tokens": 12160,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1452,
+      "reasoning_output_tokens": 193
+    },
+    "calls_reporting_usage": {
+      "input_tokens": 2,
+      "cached_input_tokens": 2,
+      "cache_write_input_tokens": 2,
+      "output_tokens": 2,
+      "reasoning_output_tokens": 2
+    },
+    "sum_attempt_seconds": 35.984,
+    "requested_models": [
+      null
+    ],
+    "codex_versions": [
+      "codex-cli 0.153.3"
+    ],
+    "case_results": [
+      {
+        "case_id": "case-7d5cd20ff3ac62b9",
+        "status": "done",
+        "stages": [
+          {
+            "name": "analyst",
+            "status": "done",
+            "verdicts": [
+              "supported"
+            ],
+            "selection_sha256": "054cabf7a68882754c559fc6402296d781118e02ae489581bd99dd31e6b420c9"
+          },
+          {
+            "name": "reviewer",
+            "status": "done",
+            "verdicts": [
+              "supported"
+            ],
+            "selection_sha256": "b3ffb18b17cb929f213e4213955794eb743196c5fac85531fea8c978dcf8416d"
+          }
+        ]
+      }
+    ]
+  },
+  "offline_hybrid_before": {
+    "selected_chars": 6336000,
+    "target_events": 139,
+    "selected_target_events": 117,
+    "fully_selected_target_events": 110,
+    "negative_event_set_cases": 180,
+    "negative_cases_with_complete_recorded_service_stream": 83,
+    "cases_without_service_evidence": 0,
+    "target_spans": 44,
+    "covered_target_spans": 29,
+    "semantic_cases_complete": 5,
+    "service_target_events": 108,
+    "service_selected_target_events": 95,
+    "semantic_cases": 12,
+    "seconds": 6.6419931668788195
+  },
+  "offline_hybrid_after": {
+    "selected_chars": 6336000,
+    "target_events": 139,
+    "selected_target_events": 118,
+    "fully_selected_target_events": 111,
+    "negative_event_set_cases": 180,
+    "negative_cases_with_complete_recorded_service_stream": 83,
+    "cases_without_service_evidence": 0,
+    "target_spans": 44,
+    "covered_target_spans": 30,
+    "semantic_cases_complete": 6,
+    "service_target_events": 108,
+    "service_selected_target_events": 95,
+    "semantic_cases": 12,
+    "seconds": 2.0115775000303984
+  }
+}

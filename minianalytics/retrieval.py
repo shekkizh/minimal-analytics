@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .corpus import connect, encode, metadata
 
-VERSION = 3
+VERSION = 4
 STOP = set('a an and are as assess at be by did do does for from has have in is it of on or proposition that the their this to was were what which with'.split())
 
 
@@ -26,7 +26,7 @@ def identifiers(text):
         elif isinstance(value, dict):
             for key, val in value.items():
                 key = re.sub('[^a-z]', '', key.lower())
-                namespace = {'callid': 'call', 'toolcallid': 'call', 'tooluseid': 'call',
+                namespace = {'callid': 'call', 'toolcallid': 'call', 'tooluseid': 'call', 'sourcecallid': 'call',
                              'candidateid': 'candidate', 'artifactid': 'artifact',
                              'receiptid': 'receipt', 'publicationid': 'publication'}.get(key)
                 if key == 'id' and (value.get('type') in {'tool_use', 'tool_call', 'function_call'} or ('name' in value and ('input' in value or 'arguments' in value))):
@@ -103,9 +103,15 @@ def select(index, trace_id, question, budget=24000, seed=0, mode='hybrid'):
         terms = sorted(set(re.findall(r'[^\W_]+', question.lower())) - STOP)[:64]
         query = ' OR '.join('"' + term + '"' for term in terms)
         columns = 'c.*,e.trace_id,e.agent_id,e.role,e.seq'
+        # FTS5 can prune by rowid before joining each hit to its trace. Imported
+        # traces are usually contiguous; keep the trace predicate for interleaved
+        # input too. This preserves global BM25 scores and exact candidate order.
+        bounds = db.execute('''SELECT min(c.id),max(c.id) FROM events e
+          JOIN chunks c USING(event_id) WHERE e.trace_id=?''', (trace_id,)).fetchone()
         ranked = list(db.execute(f'''SELECT {columns},bm25(search) AS rank FROM search
           JOIN chunks c ON c.id=search.rowid JOIN events e ON e.event_id=c.event_id
-          WHERE search MATCH ? AND e.trace_id=? ORDER BY rank,c.id LIMIT 256''', (query,trace_id))) if query else []
+          WHERE search MATCH ? AND search.rowid BETWEEN ? AND ? AND e.trace_id=?
+          ORDER BY rank,c.id LIMIT 256''', (query,*bounds,trace_id))) if query else []
         chosen, intervals, used = [], {}, 0
 
         def missing_ranges(row):
@@ -149,7 +155,13 @@ def select(index, trace_id, question, budget=24000, seed=0, mode='hybrid'):
         suppressed = set()
         if mode in {'linked', 'hybrid'}:
             # Expand only initial seeds, never recursively. Limit each ID's fanout.
-            seeds = list(dict.fromkeys(e['event_id'] for e in chosen))
+            # Recover the originating invocation of a selected tool result before
+            # spending the link allowance on copies of already selected calls.
+            seeds = list({e['event_id']: e for e in chosen}.values())
+            if mode == 'hybrid':
+                seeds.sort(key=lambda e: (e['role'] != 'tool',
+                                          bool(mentioned) and e['agent_id'] not in mentioned))
+            seeds = [e['event_id'] for e in seeds]
             for event_id in seeds:
                 for ref in db.execute('SELECT namespace,value FROM refs WHERE event_id=? ORDER BY namespace,value', (event_id,)):
                     linked = list(db.execute('SELECT event_id FROM refs WHERE trace_id=? AND namespace=? AND value=? ORDER BY event_id LIMIT 34',
@@ -189,7 +201,7 @@ def select(index, trace_id, question, budget=24000, seed=0, mode='hybrid'):
         receipt = {'trace_id':trace_id,'question':question,'mode':mode,'seed':seed,'budget_chars':budget,
                    'selected_chars':used,'trace_chars':total[1], 'trace_events':total[0],
                    'selected_events':len(intervals),'unselected_events':total[0]-len(intervals),
-                   'complete':used == total[1], 'selection_version':3, 'suppressed_identifiers':len(suppressed),
+                   'complete':used == total[1], 'selection_version':5, 'suppressed_identifiers':len(suppressed),
                    'index':info, 'budget_note':'Unicode source characters; prompt/metadata/output tokens are additional',
                    'link_note':'Exact typed identifier equality is a retrieval hint, not evidence of causality or exposure'}
         receipt['by_role'] = {}
