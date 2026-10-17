@@ -9,6 +9,15 @@ def encode(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
+def fingerprint(events):
+    """Hash normalized event envelopes in import order, excluding evaluation fields."""
+    digest = hashlib.sha256()
+    for event in events:
+        body = {key: event[key] for key in ("event_id", "trace_id", "agent_id", "role", "text")}
+        digest.update((encode(body) + "\n").encode())
+    return digest.hexdigest()
+
+
 class Connection(sqlite3.Connection):
     def __exit__(self, *error):
         try:
@@ -17,8 +26,9 @@ class Connection(sqlite3.Connection):
             self.close()
 
 
-def connect(path):
-    db = sqlite3.connect(path, factory=Connection)
+def connect(path, readonly=False):
+    target = Path(path).resolve().as_uri() + "?mode=ro" if readonly else path
+    db = sqlite3.connect(target, factory=Connection, uri=readonly)
     db.row_factory = sqlite3.Row
     return db
 

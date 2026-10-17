@@ -158,3 +158,11 @@ python3 -m unittest discover -s tests
 No model calls occur in unit tests. Actual run measurements and limitations are in
 [validation](docs/VALIDATION.md). Codex invocation follows the
 [official non-interactive interface](https://developers.openai.com/codex/noninteractive).
+
+## Investigating agent swarms
+
+Use `index`, `retrieve`, and `investigate` for question-driven review of long runs.
+A local SQLite index selects bounded source excerpts, service observations and
+linked tool evidence; up to two blind Codex readings retain claims, quotations,
+unknowns and coverage in a local report. See [the workflow and measured development
+results](docs/INVESTIGATIONS.md). The core runtime remains dependency-free.

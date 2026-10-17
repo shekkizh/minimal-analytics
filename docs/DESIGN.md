@@ -24,6 +24,15 @@ citations are mechanically validated; the current evaluator tests selected label
 and event attribution. Neither operation proves the model's broader explanation.
 The current reducer only deduplicates identical evidence, preserving disagreements.
 
+A question-driven path now builds a separate SQLite excerpt index, retrieves
+bounded verbatim context with service/generation/tool evidence lanes and typed
+identifier hints, and runs up to two blind source readings. Selection receipts and
+reports preserve omitted coverage, disagreements and failed-call usage. See
+[local investigations](INVESTIGATIONS.md) for the reference comparison, critical
+review, development measurements, and pending live-evaluation status. This adds
+bounded retrieval; adaptive requests and semantic adjudication below remain future
+experiments.
+
 The design borrows minimal-eval's separation of harness, agent, task and verification.
 It deliberately avoids an orchestration framework, vector service, cloud deployment,
 web UI, or autonomous recursive agent spawning in this initial research kernel.

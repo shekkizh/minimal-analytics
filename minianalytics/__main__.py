@@ -27,9 +27,35 @@ def main():
     p.add_argument("corpus"); p.add_argument("--output", required=True); p.add_argument("--gold", required=True)
     p = commands.add_parser("recheck", help="Revalidate saved raw model outputs without new model calls")
     p.add_argument("corpus"); p.add_argument("--source-run", required=True); p.add_argument("--output", required=True)
+    p = commands.add_parser("index", help="Build a bounded-excerpt FTS index in a new database")
+    p.add_argument("corpus"); p.add_argument("destination")
+    p.add_argument("--chars", type=int, default=2000); p.add_argument("--overlap", type=int, default=200)
+    p = commands.add_parser("retrieve", help="Select source excerpts without a model call")
+    p.add_argument("index"); p.add_argument("trace_id"); p.add_argument("question")
+    p.add_argument("--budget", type=int, default=24000); p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--mode", choices=["bm25", "linked", "hybrid"], default="hybrid")
+    p = commands.add_parser("investigate", help="Bounded investigation with retained source evidence")
+    p.add_argument("index"); p.add_argument("trace_id"); p.add_argument("question")
+    p.add_argument("--output", required=True); p.add_argument("--model")
+    p.add_argument("--budget", type=int, default=24000, help="Source characters per call")
+    p.add_argument("--calls", type=int, choices=[1,2], default=2)
+    p.add_argument("--timeout", type=float, default=180); p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--mode", choices=["bm25", "linked", "hybrid"], default="hybrid")
     args = parser.parse_args()
     try:
-        if args.command == "ingest":
+        if args.command == "index":
+            from .retrieval import build_index
+            result = build_index(args.corpus, args.destination, args.chars, args.overlap)
+        elif args.command == "retrieve":
+            from .retrieval import select
+            result = select(args.index, args.trace_id, args.question, args.budget, args.seed, args.mode)
+        elif args.command == "investigate":
+            from .investigate import investigate
+            report = investigate(args.index, args.trace_id, args.question, args.output, args.model,
+                                 args.budget, args.calls, args.timeout, args.seed, args.mode)
+            result = {k:v for k,v in report.items() if k != "stages"}
+            result["report"] = str(Path(args.output)/"report.md")
+        elif args.command == "ingest":
             result = ingest(args.source, args.corpus)
         elif args.command == "cut":
             result = cut(args.corpus, args.chars, args.overlap)
@@ -68,6 +94,8 @@ def main():
             (Path(args.output) / "scores.json").write_text(json.dumps(result, indent=2) + "\n")
         print(json.dumps(result, indent=2))
         if args.command == "run" and result["statuses"].get("error", 0):
+            return 1
+        if args.command == "investigate" and result["status"] != "done":
             return 1
         return 0
     except (ValueError, OSError) as error:
