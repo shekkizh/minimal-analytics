@@ -1,0 +1,86 @@
+{
+  "budget_per_case_chars": 24000,
+  "dataset_manifest_sha256": "8e8570cfd186eda0e61d1248c6393feb2f2edf04ce11a3d920e245574a0c8631",
+  "note": "Development annotations, not held-out truth. Exact span coverage is stricter than event selection; neither proves understanding. Zero model calls.",
+  "methods": {
+    "old_lexical": {
+      "selected_chars": 6320935,
+      "target_events": 139,
+      "selected_target_events": 21,
+      "target_spans": 44,
+      "covered_target_spans": 9,
+      "semantic_cases_complete": 0,
+      "service_target_events": 108,
+      "service_selected_target_events": 13,
+      "semantic_cases": 12,
+      "seconds": 0.7862335001118481
+    },
+    "old_linked": {
+      "selected_chars": 6320065,
+      "target_events": 139,
+      "selected_target_events": 11,
+      "target_spans": 44,
+      "covered_target_spans": 11,
+      "semantic_cases_complete": 2,
+      "service_target_events": 108,
+      "service_selected_target_events": 2,
+      "semantic_cases": 12,
+      "seconds": 1.1975614170078188
+    },
+    "bm25": {
+      "selected_chars": 6336000,
+      "target_events": 139,
+      "selected_target_events": 56,
+      "target_spans": 44,
+      "covered_target_spans": 10,
+      "semantic_cases_complete": 2,
+      "service_target_events": 108,
+      "service_selected_target_events": 46,
+      "semantic_cases": 12,
+      "seconds": 5.378067167010158
+    },
+    "linked": {
+      "selected_chars": 6336000,
+      "target_events": 139,
+      "selected_target_events": 54,
+      "target_spans": 44,
+      "covered_target_spans": 8,
+      "semantic_cases_complete": 1,
+      "service_target_events": 108,
+      "service_selected_target_events": 47,
+      "semantic_cases": 12,
+      "seconds": 6.0775517909787595
+    },
+    "hybrid": {
+      "selected_chars": 6336000,
+      "target_events": 139,
+      "selected_target_events": 117,
+      "target_spans": 44,
+      "covered_target_spans": 29,
+      "semantic_cases_complete": 5,
+      "service_target_events": 108,
+      "service_selected_target_events": 95,
+      "semantic_cases": 12,
+      "seconds": 6.431285750120878
+    }
+  },
+  "corpus": {
+    "traces": 84,
+    "events": 33465,
+    "normalized_characters": 24258724,
+    "index_chunks": 38056,
+    "questions": 264,
+    "semantic_questions": 12
+  },
+  "live_evaluation": {
+    "status": "blocked_pending_explicit_data_transmission_approval",
+    "calls_launched": 0,
+    "reason": "Automatic approval review rejected private transcript excerpts sent to OpenAI."
+  },
+  "source_verification": {
+    "files": 252,
+    "bytes": 89083252,
+    "all_source_hashes_match": true,
+    "logs_and_provenance_hashes_match": true
+  }
+}
