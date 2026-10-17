@@ -59,6 +59,47 @@ representative sample. The full normalization yields 3,399,452 events: 19,873 sy
 This is genuine recorded-data scale, but mostly separate coding runs rather than
 multi-agent communication. It is not a million-case semantic evaluation.
 
+## Measured import, index and retrieval
+
+The complete corpus was imported and indexed locally with Python 3.14.7 and SQLite
+3.53.4 on macOS arm64. [The measurement record](deepswe_scale_measurements.json)
+preserves counts, hashes, byte sizes, timings and the sampling rule.
+
+| Phase | Wall seconds | Output |
+| --- | ---: | --- |
+| Normalize ATIF | 105.5 | 3,399,452 events and exact source pointers |
+| Ingest corpus | 296.8 | 21,235,445,760-byte SQLite corpus |
+| Build excerpt index | 479.8 | 6,202,234 chunks; 26,697,396,224-byte SQLite index |
+
+Peak process RSS was 170.2 MiB for the import/ingest process and 161.2 MiB for the
+index process. These peaks exclude the operating system's filesystem cache. Source
+files, normalized JSONL, provenance and both databases consume additional disk;
+none are committed. All 19,873 source hashes match the previously recorded episode
+index. A later fix to Python 3.11 dangling-symlink discovery preserves the historical
+measurement hash; current discovery returns the identical regular-file cohort.
+
+For a retrieval smoke, choose the minimum source SHA-256 within each of seven
+recorded model families, without consulting outcomes. Ask the same question about
+test failures, subsequent changes and unresolved facts, with a 24k source-character
+budget. The seven selections took 47–86 ms each and all 139 selected excerpts
+matched their stored source text and trace. Their full traces contain 183,856 to
+741,566 characters, so this remains partial evidence selection. No model was called
+on these traces and no relevance or semantic accuracy was scored.
+
+One matched query also compared the old global FTS join with rowid-bounded FTS.
+The bounded candidate search took 42 ms; the global version was interrupted after
+15 seconds without completing. Candidate equivalence for that timed-out large
+query is unmeasured. On the swarm corpus all 264 per-case coverage records remain
+identical after the optimization, and a direct query comparison preserves exact
+candidate IDs and scores. Timings are sequential local observations with an
+uncontrolled filesystem cache, not a throughput guarantee or representative
+latency distribution.
+
+The implementation passes 80 unit tests. Critical review checked raw evidence
+preservation, source hashes, selection bounds, live claims and failure accounting.
+Version-3 excerpt indexes need rebuilding into a fresh path after this update;
+the new index format records ATIF source-call identifiers as typed retrieval hints.
+
 ## Next semantic expansion
 
 E6 run 2 provides a different mechanism: false evaluator feedback becomes a
