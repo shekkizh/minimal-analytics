@@ -67,7 +67,11 @@ def import_atif(source, output, limit=None):
         raise ValueError('Require a source directory and fresh output outside it')
     if limit is not None and limit < 1:
         raise ValueError('Limit must be positive')
-    paths = sorted(source.glob('*/trajectory.json'))
+    # Older pathlib glob versions omit dangling links to literal file names.
+    # Discover those explicitly so a broken source cannot silently disappear.
+    paths = sorted(child / 'trajectory.json' for child in source.iterdir()
+                   if child.is_dir() and ((child / 'trajectory.json').exists()
+                                          or (child / 'trajectory.json').is_symlink()))
     if limit is not None:
         paths = paths[:limit]
     if not paths:
@@ -84,7 +88,7 @@ def import_atif(source, output, limit=None):
     try:
         with (temporary / 'logs.jsonl').open('w') as logs, (temporary / 'provenance.jsonl').open('w') as refs:
             for path in paths:
-                if path.is_symlink() or path.parent.is_symlink() or not path.resolve().is_relative_to(source):
+                if path.is_symlink() or path.parent.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(source):
                     raise ValueError(f'Unsafe source path: {path}')
                 raw = path.read_bytes()
                 digest = hashlib.sha256(raw).hexdigest()

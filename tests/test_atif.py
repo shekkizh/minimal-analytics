@@ -61,3 +61,9 @@ class ATIFTests(unittest.TestCase):
         self.path.unlink(); self.path.symlink_to(self.root / 'secret')
         with self.assertRaisesRegex(ValueError, 'Unsafe'): import_atif(self.source, self.root / 'out')
         with self.assertRaises(ValueError): import_atif(self.source, self.source / 'out')
+
+    def test_dangling_source_among_valid_files_is_not_silently_omitted(self):
+        other=self.source/'other';other.mkdir()
+        (other/'trajectory.json').symlink_to(self.root/'missing')
+        with self.assertRaisesRegex(ValueError,'Unsafe'): import_atif(self.source,self.root/'out')
+        self.assertFalse((self.root/'out').exists())
