@@ -153,3 +153,51 @@ before crediting coverage. The model runner never opens answer labels. The evalu
 reports missing semantic cases and stage failures separately; no verdict is not a
 clean negative. [Aggregate measurements](investigation_measurements.json) are safe
 to commit; source text and model artifacts stay in ignored `data/` and `runs/`.
+
+## Budget and negative-case coverage audit
+
+An offline follow-up repeated the same five selectors at 12k, 24k and 48k source
+characters per question, with the same corpus, questions, reference annotations,
+index and seed. The source text was not transmitted to a model. Full aggregate
+results for all methods are in [the budget measurements](retrieval_budget_measurements.json).
+The hybrid selector produced:
+
+| Characters per question | Target events touched | Entire target events selected | Exact reference spans | Complete semantic cases | Negative cases with complete recorded service stream |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 12,000 | 106/139 | 102/139 | 21/44 | 2/12 | 15/180 |
+| 24,000 | 117/139 | 110/139 | 29/44 | 5/12 | 83/180 |
+| 48,000 | 124/139 | 122/139 | 36/44 | 8/12 | 117/180 |
+
+An event is “touched” even if only part of its text was selected. Whole-event
+coverage requires the union of selected offsets to cover its complete text;
+duplicate and overlapping spans cannot inflate coverage. Reference-span coverage
+checks the annotated quotations and can succeed without selecting the whole event.
+The negative-case column is an evidence-completeness count, **not negative-answer
+accuracy**. No model answered these cases. Missing service records are explicitly
+unassessed, never counted as a complete empty stream. Even complete recorded
+coverage cannot establish absence of unlogged actions or semantic correctness.
+
+All three budgets were used for each of the 264 questions: the hybrid selections
+total 3,168,000, 6,336,000 and 12,672,000 source characters respectively. A two-call
+investigation would additionally charge both calls' selected text, prompts, outputs
+and failures. These retrieval results alone do not justify changing the default
+24k budget or claiming that doubled inference cost buys reliable understanding:
+four semantic cases still lack reference evidence at 48k. Budget-constrained
+selection is not generally monotonic because events can fit differently and audit
+samples can change; compare actual selections instead of assuming that a larger
+budget contains the smaller selection.
+
+Direct service predicates can scan the recorded stream locally without model
+calls. Use them for the structured publication/denial/service-order event-set
+questions; retain the bounded model investigation for interpretation, conflicts
+and missing context. A sampled empty result is not an exhaustive negative.
+
+```bash
+python3 scripts/evaluate_retrieval.py data/agent-swarm-eval data/swarm-index.sqlite \
+  --budgets 12000 24000 48000 --output runs/retrieval-budget-sweep.json
+```
+
+The follow-up passes 74 unit tests. Critical review checked the interval-union,
+trace-scoping, missing-service, partial-event and negative-case accounting. Live
+semantic evaluation remains pending the explicit transmission approval described
+above; these additional offline results do not satisfy that remaining step.
