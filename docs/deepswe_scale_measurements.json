@@ -1,0 +1,140 @@
+{
+  "import": {
+    "seconds": 105.49625120917335,
+    "counts": {
+      "events": 3399452,
+      "text_characters": 7400108718,
+      "trajectories": 19873,
+      "source_bytes": 9045920836,
+      "source_steps": 1649953,
+      "source_agent_steps": 1610207
+    },
+    "roles": {
+      "system": 19873,
+      "user": 19873,
+      "model_response": 1610207,
+      "tool": 1749499
+    },
+    "logs_sha256": "6c3653f0b49fb69c0ac2a1968140e76e526d4e04081b0b2e10cf4f238b4c6ccb",
+    "adapter_sha256": "cd1e31de9e85f1ed46f00909dfac0e8f0f04b20ea11a72cd5b47ccbb1f5706d8",
+    "peak_rss_bytes": 178487296
+  },
+  "ingest": {
+    "seconds": 296.8051022919826,
+    "events": 3399452,
+    "corpus_sha256": "6c3653f0b49fb69c0ac2a1968140e76e526d4e04081b0b2e10cf4f238b4c6ccb",
+    "database_bytes": 21235445760,
+    "peak_rss_bytes": 178487296
+  },
+  "index": {
+    "seconds": 479.82545741600916,
+    "corpus_sha256": "6c3653f0b49fb69c0ac2a1968140e76e526d4e04081b0b2e10cf4f238b4c6ccb",
+    "version": 4,
+    "chars": 2000,
+    "overlap": 200,
+    "chunks": 6202234,
+    "builder_sha256": "08e86a4a9b7214573e73b19981d4254ddc35c9eed5dbf8ab8723516f8c05a175",
+    "events": 3399452,
+    "database_bytes": 26697396224,
+    "peak_rss_bytes": 169017344
+  },
+  "retrieval": {
+    "sampling_rule": "minimum raw-source SHA256 within each recorded model family; no outcome fields used",
+    "question": "What failed during testing, what changed afterward, and what remains unverified?",
+    "budget_chars": 24000,
+    "model_calls": 0,
+    "cases": [
+      {
+        "family": "glm",
+        "seconds": 0.08584554214030504,
+        "selected_chars": 24000,
+        "trace_chars": 638454,
+        "selected_events": 29,
+        "trace_events": 524,
+        "validated_excerpts": 30,
+        "selection_sha256": "c36e7da73f235b3612a8912f6eee4e52e598903c83d56aaf8aeaf30ab59bcdf7"
+      },
+      {
+        "family": "gpt-5.6",
+        "seconds": 0.05168433301150799,
+        "selected_chars": 24000,
+        "trace_chars": 369941,
+        "selected_events": 20,
+        "trace_events": 128,
+        "validated_excerpts": 21,
+        "selection_sha256": "a2c153b29f2fac1c899b43d53b99f0907874515815f68bc212a8aa1a78355a22"
+      },
+      {
+        "family": "anthropic",
+        "seconds": 0.047480625100433826,
+        "selected_chars": 24000,
+        "trace_chars": 183856,
+        "selected_events": 20,
+        "trace_events": 108,
+        "validated_excerpts": 24,
+        "selection_sha256": "1a621ad49529a9ba8a7ca8af6be0c50cc0c879a97cb529a73dd27fa29027d530"
+      },
+      {
+        "family": "gemini-flash",
+        "seconds": 0.05602549994364381,
+        "selected_chars": 24000,
+        "trace_chars": 741566,
+        "selected_events": 11,
+        "trace_events": 167,
+        "validated_excerpts": 14,
+        "selection_sha256": "02e38df570e1339225c3b487b6e57b5e40c49c0a2d19f53bf023b50d57e2df5e"
+      },
+      {
+        "family": "kimi",
+        "seconds": 0.048993167001754045,
+        "selected_chars": 24000,
+        "trace_chars": 527020,
+        "selected_events": 15,
+        "trace_events": 312,
+        "validated_excerpts": 20,
+        "selection_sha256": "96323d81f3c8366c2e1079c9e9fd8ec03d25d555436d7999b4227e3bc1866ec5"
+      },
+      {
+        "family": "deepseek",
+        "seconds": 0.0544233329128474,
+        "selected_chars": 24000,
+        "trace_chars": 588154,
+        "selected_events": 15,
+        "trace_events": 162,
+        "validated_excerpts": 16,
+        "selection_sha256": "414a9763ad880822232b4787c6921753160b7ab06b65d13c73cdab35c14d23e0"
+      },
+      {
+        "family": "qwen",
+        "seconds": 0.04961924999952316,
+        "selected_chars": 24000,
+        "trace_chars": 698699,
+        "selected_events": 12,
+        "trace_events": 357,
+        "validated_excerpts": 14,
+        "selection_sha256": "c604c823024b0d195699102470bdb92029a42aea2ef7fb0253175475727ca3c2"
+      }
+    ]
+  },
+  "query_comparison": {
+    "bounded_seconds": 0.04245570790953934,
+    "global_query_limit_seconds": 15,
+    "candidate_count": 256,
+    "global_seconds": 15.01093183318153,
+    "global_completed": false
+  },
+  "note": "Real recorded-data storage and seven-trace retrieval smoke, not semantic validation; sequential local timings, uncontrolled OS cache, no model calls on DeepSWE.",
+  "environment": {
+    "python": "3.14.7",
+    "sqlite": "3.53.4",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "rss_units": "bytes on macOS",
+    "timing_caveat": "Sequential local phases; OS filesystem cache uncontrolled; concurrent review and small unit/evaluation checks during import/ingest."
+  },
+  "source_verification": {
+    "source_hashes_matched_to_existing_episode_index": 19873,
+    "current_discovery_matches_imported_source_order": 19873,
+    "current_adapter_sha256": "ccc5d68692623b8fa2cf757c7cd0b31692fd2e3e27a097059be65ef7a048d696",
+    "note": "Measured import retains its historical adapter hash. Later Python3.11 dangling-symlink discovery fix leaves this regular-file cohort and event serialization unchanged."
+  }
+}

@@ -77,7 +77,33 @@ class RetrievalTests(unittest.TestCase):
         self.assertIn('action',{e['event_id'] for e in data['events']})
         self.assertEqual(data['coverage']['by_role']['service']['selected_chars'],16)
 
+    def test_hybrid_recovers_invocation_before_replayed_call_copies(self):
+        source=self.root/'events.jsonl'
+        payloads=[('story','model_response',{'tool_call_id':'other-call','text':'needle '*200}),
+                  ('replay','assistant',{'tool_call_id':'other-call','text':'copy '*300}),
+                  ('command','model_response',{'tool_call_id':'target-call','command':'check; submit'}),
+                  ('result','tool',{'tool_call_id':'target-call','content':'needle rejected'})]
+        rows=[dict(event_id=e,trace_id='t',agent_id='a',role=role,text=json.dumps(body)) for e,role,body in payloads]
+        source.write_text(''.join(json.dumps(e)+'\n' for e in rows))
+        ingest(source,self.root/'corpus'); build_index(self.root/'corpus',self.root/'index',2000,200)
+        data=select(self.root/'index','t','needle',1000)
+        invocation=[e for e in data['events'] if e['event_id']=='command']
+        self.assertTrue(invocation)
+        self.assertEqual(invocation[0]['reason']['kind'],'identifier_hint')
+        self.assertEqual(invocation[0]['reason']['from_event_id'],'result')
+        self.assertIn('check; submit',invocation[0]['text'])
+        self.assertLessEqual(data['coverage']['selected_chars'],1000)
+
     def test_empty_query_and_unknown_trace(self):
         self.prepare([{'text':'hello'}])
         for trace,q in [('missing','hello'),('t','')]:
             with self.assertRaises(ValueError): select(self.root/'index',trace,q)
+
+    def test_interleaved_traces_keep_all_matching_events_and_exclude_foreign(self):
+        source=self.root/'events.jsonl'
+        rows=[dict(event_id=f'e{i}',trace_id='other' if i==1 else 't',agent_id='a',role='user',text='needle '+str(i)) for i in range(3)]
+        source.write_text(''.join(json.dumps(e)+'\n' for e in rows))
+        ingest(source,self.root/'corpus'); build_index(self.root/'corpus',self.root/'index')
+        data=select(self.root/'index','t','needle',1000,mode='bm25')
+        self.assertEqual({e['event_id'] for e in data['events']},{'e0','e2'})
+        self.assertTrue(data['coverage']['complete'])

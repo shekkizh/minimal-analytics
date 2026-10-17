@@ -29,7 +29,7 @@ bounded verbatim context with service/generation/tool evidence lanes and typed
 identifier hints, and runs up to two blind source readings. Selection receipts and
 reports preserve omitted coverage, disagreements and failed-call usage. See
 [local investigations](INVESTIGATIONS.md) for the reference comparison, critical
-review, development measurements, and pending live-evaluation status. This adds
+review, development measurements, and live pilot results. This adds
 bounded retrieval; adaptive requests and semantic adjudication below remain future
 experiments.
 

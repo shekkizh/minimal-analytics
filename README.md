@@ -166,3 +166,9 @@ A local SQLite index selects bounded source excerpts, service observations and
 linked tool evidence; up to two blind Codex readings retain claims, quotations,
 unknowns and coverage in a local report. See [the workflow and measured development
 results](docs/INVESTIGATIONS.md). The core runtime remains dependency-free.
+
+The [dataset selection record](docs/DATASET_SELECTION.md) distinguishes the local
+84-run swarm semantic cohort from the much larger recorded DeepSWE coding corpus.
+`scripts/import_atif.py` adapts downloaded ATIF trajectories without importing
+grading metadata or dropping unpaired observations. Raw data, provenance and
+databases remain ignored by Git.
