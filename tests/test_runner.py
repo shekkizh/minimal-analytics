@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from minianalytics.corpus import connect, cut, ingest
-from minianalytics.runner import analyze, completed_traces
+from minianalytics.runner import analyze, completed_traces, export
 
 
 class RunnerTests(unittest.TestCase):
@@ -23,11 +23,17 @@ class RunnerTests(unittest.TestCase):
                 self.assertEqual(first["not_attempted"], 2)
                 self.assertFalse(first["complete"])
                 self.assertEqual(len(completed_traces(corpus, output)), 1)
+                unknown_rows = [json.loads(line) for line in (output / "unknowns.jsonl").read_text().splitlines()]
+                self.assertEqual(len(unknown_rows), 1)
+                self.assertEqual(unknown_rows[0]["unknowns"], [])
                 second = analyze(corpus, output, task, limit=10)
                 self.assertTrue(second["complete"])
                 self.assertEqual(mock.call_count, 3)
+                exported = (output / "unknowns.jsonl").read_bytes()
+                self.assertEqual(len(exported.splitlines()), 3)
                 analyze(corpus, output, task, limit=10)
                 self.assertEqual(mock.call_count, 3)
+                self.assertEqual((output / "unknowns.jsonl").read_bytes(), exported)
                 other = root / "other.sqlite"
                 source.write_text(source.read_text().replace("success", "failure"))
                 ingest(source, other); cut(other)
@@ -36,6 +42,41 @@ class RunnerTests(unittest.TestCase):
                 task.write_text("different question")
                 with self.assertRaises(ValueError):
                     analyze(corpus, output, task)
+
+    def test_unknowns_export_preserves_each_completed_cut_and_replaces_stale_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, corpus = root / "logs.jsonl", root / "corpus.sqlite"
+            source.write_text("\n".join(json.dumps(dict(event_id=trace, trace_id=trace,
+                agent_id="a", role="tool", text=trace * length))
+                for trace, length in (("z", 128), ("a", 64), ("f", 64), ("u", 64))))
+            ingest(source, corpus); cut(corpus, chars=64, overlap=0)
+            with connect(corpus) as db, connect(root / "state.sqlite") as state:
+                cuts = list(db.execute("SELECT trace_id,cut_id FROM cuts ORDER BY trace_id,cut_id"))
+                state.execute("CREATE TABLE jobs(cut_id TEXT PRIMARY KEY,trace_id TEXT,status TEXT,result TEXT)")
+                note = "身份未知.\nNo captured response."
+                arrays = [[note, note], [], [note]]
+                expected = [{"cut_id": row["cut_id"], "trace_id": row["trace_id"], "unknowns": unknowns}
+                            for row, unknowns in zip([r for r in cuts if r["trace_id"] in {"a", "z"}], arrays)]
+                # Insert out of order; empty arrays and repeated strings must survive.
+                for row in reversed(expected):
+                    state.execute("INSERT INTO jobs VALUES(?,?,'done',?)", (
+                        row["cut_id"], row["trace_id"], json.dumps({"findings": [], "unknowns": row["unknowns"]})))
+                failed = next(row for row in cuts if row["trace_id"] == "f")
+                state.execute("INSERT INTO jobs VALUES(?,?,'error',?)", (failed["cut_id"], "f",
+                    json.dumps({"findings": [], "unknowns": ["Unvalidated output"]})))
+                (root / "unknowns.jsonl").write_text('"stale output"\n')
+                summary = export(db, state, root)
+                actual = [json.loads(line) for line in (root / "unknowns.jsonl").read_text().splitlines()]
+                self.assertEqual(actual, expected)
+                self.assertEqual(summary["unknowns"], 3)
+                self.assertEqual(summary["not_attempted"], 1)
+                self.assertEqual(summary["statuses"], {"done": 3, "error": 1})
+                state.execute("UPDATE jobs SET status='error' WHERE trace_id='a'")
+                summary = export(db, state, root)
+                actual = [json.loads(line) for line in (root / "unknowns.jsonl").read_text().splitlines()]
+                self.assertEqual(actual, expected[1:])
+                self.assertEqual(summary["unknowns"], 1)
 
     def test_hallucinated_citation_remains_error_and_can_retry(self):
         with tempfile.TemporaryDirectory() as directory:

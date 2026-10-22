@@ -71,7 +71,8 @@ Use source `swarmtraces` for the second corpus. Both imports preserve original
 published text, source mappings and uncertainty, and make no model calls.
 `tasks/incident/PROMPT.md` separates attempts, observed effects, identity claims
 and directed exchanges. A seven-case synthetic calibration checks these
-categories without turning the incident reports into evaluation labels.
+categories without turning the incident reports into evaluation labels. The
+[small live pilot](docs/INCIDENT_PILOT.md) records source review, usage and limits.
 
 ## The small contract
 
@@ -114,6 +115,7 @@ runs/<experiment>/
   state.sqlite            per-cut status, attempt count, results, errors
   attempts/<cut>/<n>/      prompt, schema, Codex events, stderr, final, usage/timing
   findings.jsonl          findings with exact citations, trace and cut IDs
+  unknowns.jsonl          original uncertainty arrays per completed cut
   summary.json            completed/failed/unattempted cut coverage
   scores.json             optional evaluation against separate labels
 ```

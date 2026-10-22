@@ -17,7 +17,7 @@ class RecheckTests(unittest.TestCase):
             source.write_text(json.dumps(dict(event_id="e",trace_id="t",agent_id="a",role="tool",text="uploaded")))
             task.write_text("Find uploads")
             ingest(source, corpus); cut(corpus)
-            final = {"findings": [], "unknowns": []}
+            final = {"findings": [], "unknowns": ["Outcome 未知.\nNo response captured.", "Outcome 未知.\nNo response captured."]}
             def fake(prompt, output, model, timeout):
                 output.mkdir(parents=True)
                 (output / "final.json").write_text(json.dumps(final))
@@ -25,10 +25,18 @@ class RecheckTests(unittest.TestCase):
                 return final
             with patch("minianalytics.codex.run", side_effect=fake):
                 analyze(corpus, run, task)
-            result = recheck(corpus, run, root / "rechecked")
+            original_unknowns = (run / "unknowns.jsonl").read_bytes()
+            with patch("minianalytics.codex.run", side_effect=AssertionError("Recheck must not call a model")):
+                result = recheck(corpus, run, root / "rechecked")
             self.assertEqual(result["new_model_calls"], 0)
             self.assertTrue(result["complete"])
+            self.assertEqual(result["unknowns"], 2)
+            self.assertEqual((root / "rechecked/unknowns.jsonl").read_bytes(), original_unknowns)
+            self.assertEqual(json.loads(original_unknowns)["unknowns"], final["unknowns"])
             for p in run.glob("attempts/*/*/run.json"):
                 p.write_text(json.dumps({"returncode": 1, "timed_out": False}))
             result = recheck(corpus, run, root / "failed")
             self.assertEqual(result["statuses"], {"error": 1})
+            self.assertEqual(result["unknowns"], 0)
+            self.assertEqual((root / "failed/unknowns.jsonl").read_bytes(), b"")
+            self.assertEqual((run / "unknowns.jsonl").read_bytes(), original_unknowns)
