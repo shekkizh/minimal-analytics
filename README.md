@@ -54,6 +54,25 @@ the bundled behavior testbed is explicitly synthetic. See [data sources](docs/DA
 for coverage, annotation limits, and why Transluce metadata and METR report
 excerpts are not substitutes for raw incident generations.
 
+## Public incident evidence
+
+The [public incident guide](docs/PUBLIC_INCIDENTS.md) adds checksum-pinned imports
+of redacted wiki revisions and reconstructed payloads linked from the
+[Swarm Chase report](https://swarmcha.se/posts/chinese-agent-fleet-full-report).
+These are partial external observations, not complete agent conversations.
+
+```bash
+python3 scripts/fetch_public_traces.py wiki --output data/public-wiki --limit 3
+python3 -m minianalytics ingest data/public-wiki/logs.jsonl data/public-wiki.sqlite
+python3 -m minianalytics cut data/public-wiki.sqlite --chars 24000 --overlap 2000
+```
+
+Use source `swarmtraces` for the second corpus. Both imports preserve original
+published text, source mappings and uncertainty, and make no model calls.
+`tasks/incident/PROMPT.md` separates attempts, observed effects, identity claims
+and directed exchanges. A seven-case synthetic calibration checks these
+categories without turning the incident reports into evaluation labels.
+
 ## The small contract
 
 Input: one event per JSONL line, with string fields:
