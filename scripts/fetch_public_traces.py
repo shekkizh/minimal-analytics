@@ -105,6 +105,8 @@ def normalize(source, row, roots, sequences):
     if record_id in roots:
         raise ValueError(f"Duplicate source record: {record_id}")
     roots[record_id] = group
+    # Cuts omit empty bodies; retain their known length as a derived source fact.
+    metadata["text_characters"] = len(text)
     return record_id, group, kind, field, text, metadata
 
 
@@ -166,7 +168,7 @@ def build_dataset(source, archive, output, limit):
         "traces": len(selected), "events": chosen * 2,
         "selection": "All groups" if limit is None else f"First {limit} groups encountered, with all their records; not a random or representative sample",
         "grouping": spec["grouping"],
-        "normalization": "Verbatim publisher-redacted body/text plus separate allowlisted metadata events. Actor unknown. Excludes tags, change summaries, inferred relations, rounds and other annotations. Source labels and clocks remain unverified observations.",
+        "normalization": "Verbatim publisher-redacted body/text plus separate allowlisted metadata events. text_characters is the Python Unicode character count of the published body/text, including zero for an explicitly empty body. Actor unknown. Excludes tags, change summaries, inferred relations, rounds and other annotations. Source labels and clocks remain unverified observations.",
         "license": "No explicit dataset license located; retain publisher redactions and keep downloaded data local, not in Git.",
         "evaluation": "Unlabeled partial public evidence, not ground truth or complete trajectories. No gold labels are generated.",
         "logs_sha256": digest_file(output / "logs.jsonl"),
