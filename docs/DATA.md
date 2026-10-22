@@ -93,3 +93,17 @@ incident dataset. Do not represent synthetic examples, report excerpts, or
 Who&When traces as those private incident logs. If an authorized corpus becomes
 available, add an adapter preserving original provenance and separately held
 investigator labels.
+
+## Public incident reconstructions linked by Swarm Chase
+
+The [public incident guide](PUBLIC_INCIDENTS.md) provides runnable imports for
+[Collusion Wiki's published revisions](https://collusion.wiki/explorer/download)
+and [Swarm Traces' reconstructed evidence](https://swarmtraces.org/). This adds
+external incident evidence alongside Who&When's agent histories. Swarm Traces
+is a public reconstruction related to the Hugging Face incident; it does not
+supply the private agent transcripts discussed in the METR section above.
+
+The [Tencent fleet report](https://swarmcha.se/posts/chinese-agent-fleet-full-report)
+links both sources, but its own raw inbox archive is withheld and its research
+archives are available on request. We do not claim to have imported them.
+Neither imported public corpus supplies semantic gold labels for this harness.
