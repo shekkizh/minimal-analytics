@@ -157,6 +157,43 @@ class PublicTraceTests(unittest.TestCase):
                 for event in events:
                     self.assertEqual(set(event), {"event_id", "trace_id", "agent_id", "role", "text"})
 
+    def test_explicit_empty_bodies_remain_distinguishable_in_cut_metadata(self):
+        original = "图😀\0\n"
+        cases = {
+            "wiki": [wiki("empty", text="", text_characters=999),
+                     wiki("text", seq=2, text=original)],
+            "swarmtraces": [swarm("empty", text="", text_characters=999),
+                            swarm("text", parent="empty", text=original)],
+        }
+        for source, rows in cases.items():
+            with self.subTest(source=source):
+                self.output = self.root / source
+                self.prepare(source, rows)
+                self.fetch(source)
+                database = self.root / (source + ".sqlite")
+                ingest(self.output / "logs.jsonl", database)
+                self.assertEqual(cut(database)["cuts"], 1)
+                empty_id, text_id = source + ":empty", source + ":text"
+                with connect(database) as connection:
+                    for event_id, expected in ((empty_id, ""), (text_id, original)):
+                        self.assertEqual(connection.execute(
+                            "SELECT text FROM events WHERE event_id=?", (event_id,)
+                        ).fetchone()[0], expected)
+                    cut_id = connection.execute("SELECT cut_id FROM cuts").fetchone()[0]
+                    data = payload(connection, cut_id)
+                events = {event["event_id"]: event for event in data["events"]}
+                self.assertNotIn(empty_id, events)
+                self.assertEqual(events[text_id]["text"], original)
+                self.assertTrue(all(event["end"] > event["start"] for event in events.values()))
+                empty_metadata = events[empty_id + ":metadata"]
+                self.assertEqual(json.loads(empty_metadata["text"])["text_characters"], 0)
+                self.assertEqual(json.loads(events[text_id + ":metadata"]["text"])["text_characters"], len(original))
+                quote = '"text_characters": 0'
+                start = empty_metadata["text"].index(quote)
+                validate_evidence({"findings": [{"evidence": [{
+                    "event_id": empty_metadata["event_id"], "start": start,
+                    "end": start + len(quote), "quote": quote}]}]}, data)
+
     def test_wiki_selection_preserves_full_snapshots_and_page_sequence(self):
         rows = [wiki("a1", seq=2, text="first line\n"),
                 wiki("b1", page="page-b", seq=1),

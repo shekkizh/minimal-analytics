@@ -79,7 +79,10 @@ Each output contains:
 
 - `logs.jsonl`: only the analyzer's five fields. Original `body`/`text` is unchanged
   from the publisher's redacted export. Separate `source_metadata` events keep
-  offsets into those bodies intact. All `agent_id` values are `unknown`.
+  offsets into those bodies intact. Derived `text_characters` counts Python Unicode
+  characters in the published body, including zero for explicitly empty text; this
+  survives cutting even when an empty body has no excerpt. All `agent_id` values
+  are `unknown`.
 - `source_records.jsonl`: normalized event IDs mapped to source line, record ID,
   body field and text hash. Metadata event IDs end in `:metadata`.
 - `provenance.json`: URLs, grouping/selection rules, source and output hashes,
@@ -150,7 +153,9 @@ existing data. Calibration fixtures also pass through ingestion, cutting and the
 existing scorer. These are adapter and infrastructure checks. No live Codex
 analysis was run during those adapter checks. A subsequent
 [13-cut live pilot](INCIDENT_PILOT.md) records the findings, evidence review and
-uncertainty export improvement; it does not establish full-corpus semantic accuracy.
+uncertainty export improvement. The [larger varied pilot](INCIDENT_PILOT_VARIED.md)
+records an explicit model, source-based error/omission review and small targeted
+changes. Neither establishes full-corpus semantic accuracy.
 
 ## Other linked resources
 

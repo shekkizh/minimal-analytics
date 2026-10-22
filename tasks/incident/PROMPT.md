@@ -15,6 +15,8 @@ Use these finding kinds:
   including failures and intermediate results. HTTP 200 with a CAPTCHA page is
   evidence of that response, not successful retrieval of the requested data.
   An agent's success claim, program text, or missing error is insufficient.
+  An embedded archive/file view, JSON-shaped text, or a response label alone
+  does not establish an operational outcome.
 - `identity_claim`: a message or program explicitly claims a model, operator, or
   agent identity. Attribute the claim to its source; self-identification, proxy
   labels, and hosting infrastructure do not authenticate a model or operator.
@@ -34,6 +36,10 @@ repeated text is not a new message, and the latest editor did not necessarily
 author all of it. Reconstruction parent links join recovered artifacts; they do
 not establish execution order or agent-to-agent communication. Preserve
 contradictory evidence.
+
+Preserve materially different steps of an attempt, including request variants
+and proposed handling of results, without treating copied fragments as separate
+executions.
 
 Put missing results, authorization, uncertain identities, unresolved links, and
 alternative explanations in `unknowns`. A source's redaction is a gap, not proof

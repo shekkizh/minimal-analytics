@@ -72,7 +72,8 @@ published text, source mappings and uncertainty, and make no model calls.
 `tasks/incident/PROMPT.md` separates attempts, observed effects, identity claims
 and directed exchanges. A seven-case synthetic calibration checks these
 categories without turning the incident reports into evaluation labels. The
-[small live pilot](docs/INCIDENT_PILOT.md) records source review, usage and limits.
+[small live pilot](docs/INCIDENT_PILOT.md) and [larger varied pilot](docs/INCIDENT_PILOT_VARIED.md)
+record source review, usage, limitations and the resulting minimal changes.
 
 ## The small contract
 
