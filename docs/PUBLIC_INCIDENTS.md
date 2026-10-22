@@ -148,7 +148,9 @@ preservation, complete group selection, annotation exclusion, invalid ordering,
 checksum/count failures, truncated downloads, size limits and refusal to overwrite
 existing data. Calibration fixtures also pass through ingestion, cutting and the
 existing scorer. These are adapter and infrastructure checks. No live Codex
-analysis was run and no semantic accuracy on these corpora is claimed.
+analysis was run during those adapter checks. A subsequent
+[13-cut live pilot](INCIDENT_PILOT.md) records the findings, evidence review and
+uncertainty export improvement; it does not establish full-corpus semantic accuracy.
 
 ## Other linked resources
 

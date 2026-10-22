@@ -119,14 +119,17 @@ def export(db, state, output):
     state.execute("CREATE TABLE IF NOT EXISTS findings(key TEXT PRIMARY KEY, body TEXT NOT NULL)")
     state.execute("DELETE FROM findings")
     unknowns = corrected_citations = 0
-    for row in state.execute("SELECT result FROM jobs WHERE status='done'"):
-        result = json.loads(row["result"])
-        unknowns += len(result["unknowns"])
-        corrected_citations += len(result.get("citation_corrections", []))
-        for finding in result["findings"]:
-            evidence = sorted((e["event_id"], e["start"], e["end"]) for e in finding["evidence"])
-            key = encode([finding["trace_id"], finding["kind"], finding["claim"], evidence])
-            state.execute("INSERT OR IGNORE INTO findings VALUES(?,?)", (key, encode(finding)))
+    with (output / "unknowns.jsonl").open("w", encoding="utf-8") as stream:
+        for row in state.execute("SELECT cut_id,trace_id,result FROM jobs WHERE status='done' ORDER BY trace_id,cut_id"):
+            result = json.loads(row["result"])
+            stream.write(encode({"cut_id": row["cut_id"], "trace_id": row["trace_id"],
+                                 "unknowns": result["unknowns"]}) + "\n")
+            unknowns += len(result["unknowns"])
+            corrected_citations += len(result.get("citation_corrections", []))
+            for finding in result["findings"]:
+                evidence = sorted((e["event_id"], e["start"], e["end"]) for e in finding["evidence"])
+                key = encode([finding["trace_id"], finding["kind"], finding["claim"], evidence])
+                state.execute("INSERT OR IGNORE INTO findings VALUES(?,?)", (key, encode(finding)))
     state.commit()
     with (output / "findings.jsonl").open("w") as stream:
         for row in state.execute("SELECT body FROM findings ORDER BY key"):
