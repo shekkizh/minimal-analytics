@@ -194,3 +194,19 @@ The [dataset selection record](docs/DATASET_SELECTION.md) distinguishes the loca
 `scripts/import_atif.py` adapts downloaded ATIF trajectories without importing
 grading metadata or dropping unpaired observations. Raw data, provenance and
 databases remain ignored by Git.
+
+## Graph mining methodology
+
+The [swarm graph methodology](docs/SWARM_GRAPH_METHOD.md) builds on Google's
+graph-mining library with source-backed typed relations, observation cutoffs,
+evidence lineage, task-specific clustering projections and separate node
+classification. It includes a held-out evaluation protocol and an offline
+synthetic reference, not a demonstrated semantic improvement on real swarms.
+
+```bash
+python3 scripts/demo_swarm_graph.py
+```
+
+The demo makes no model calls and leaves the existing investigation workflow
+unchanged. It checks copied-evidence pooling, disagreement within a workstream,
+missing-result abstention and exclusion of future evidence.
