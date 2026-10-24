@@ -1,0 +1,174 @@
+{
+  "adapter": {
+    "binary_sha256": "ee3a5ac7978d522e21f8463bae64369e4831c13ee8098cdb70ab4f1442b238f5",
+    "build_path": "scripts/google_graph_mining/BUILD.bazel",
+    "build_sha256": "15144b14dba67aa9659148417b22dacd1da1f2fa9b0669a640853e5a486fc12a",
+    "contract": {
+      "edge_weight_storage": "float32 in GbbsGraph",
+      "input": "N M then unique undirected u<v positive finite float-representable weighted edges",
+      "native_test_scope": "2 algorithms x (4 valid partition cases + 9 input rejection cases)",
+      "native_tests_passed": 26,
+      "node_ids": "0..N-1 including isolates",
+      "node_weight": 1,
+      "output": "Canonical complete node_id cluster_id TSV partition"
+    },
+    "source_path": "scripts/google_graph_mining/cluster.cc",
+    "source_sha256": "737f3b225eefc8c68dd6c34e0329c3df7204dae8a9e70d41533940bf4048d240"
+  },
+  "build": {
+    "bazel": {
+      "binary_sha256": "0cac3a67dc5429c68272dc6944104952e9e4cf84b29d126a5ff3fbaa59045217",
+      "download_url": "https://github.com/bazelbuild/bazel/releases/download/8.3.1/bazel-8.3.1-darwin-arm64",
+      "platform": "darwin-arm64",
+      "version": "8.3.1"
+    },
+    "changed_upstream_files": [],
+    "command_argv_template": [
+      "<BAZEL>",
+      "--output_user_root=<BAZEL_OUTPUT_ROOT>",
+      "--batch",
+      "build",
+      "//swarm_adapter:cluster",
+      "//examples:quickstart",
+      "--jobs=4",
+      "--repository_cache=<BAZEL_REPOSITORY_CACHE>",
+      "--macos_minimum_os=11.0",
+      "--host_copt=-mmacosx-version-min=11.0",
+      "--host_linkopt=-mmacosx-version-min=11.0",
+      "--repo_env=CC=<APPLE_CLANG>",
+      "--repo_env=CXX=<APPLE_CLANGXX>",
+      "--cxxopt=-std=c++17",
+      "--host_cxxopt=-std=c++17",
+      "--color=no",
+      "--curses=no"
+    ],
+    "compatibility_note": "Selected HAC/correlation targets built under C++17 to avoid installed Apple libc++/protobuf C++20 constinit failure. Other upstream targets may require C++20.",
+    "compiler": {
+      "target": "arm64-apple-darwin25.6.0",
+      "version": "Apple clang version 15.0.0 (clang-1500.3.9.4)"
+    },
+    "mode": "fastbuild",
+    "preparation": "Verify archive SHA256, extract it, and copy scripts/google_graph_mining to swarm_adapter inside the extracted workspace.",
+    "resolved_bazel_lock_sha256": "c36b8c088f2ed65f628fb813cc7d4ffc34d667edd4baca853e5f7c6a715ad4e4",
+    "successful_attempt_wall_seconds": 102.898,
+    "template_bindings": "BAZEL is the verified standalone binary; APPLE_CLANG and APPLE_CLANGXX select the recorded Apple compiler. Output root and repository cache are separate temporary directories.",
+    "timing_scope": "Final successful build with dependency/action cache populated by earlier failed compatibility attempts; not a cold-build benchmark.",
+    "verified_utc": "2026-10-24T16:27:50.239858+00:00",
+    "working_directory": "<EXTRACTED_UPSTREAM_WORKSPACE>"
+  },
+  "configuration": {
+    "algorithms": {
+      "correlation": {
+        "auxiliary_temp_cluster_array": false,
+        "edge_weight_offset": 0,
+        "inner_iteration_limit": 10,
+        "moves": "LOUVAIN",
+        "outer_iteration_limit": 10,
+        "refinement": false,
+        "resolution": 0.1,
+        "synchronous": true
+      },
+      "parhac": {
+        "cut_threshold": 0.3,
+        "epsilon": 0.1,
+        "seed_control": "Not exposed; upstream algorithm may be randomized"
+      }
+    },
+    "runtime_environment": {
+      "PARLAY_NUM_THREADS": "1"
+    }
+  },
+  "limitations": [
+    "Build and contract checks establish native integration, not semantic quality.",
+    "Binary is a local development fastbuild, not an optimized performance baseline.",
+    "Same small development graphs, machine, binary, IDs and graph weights. No semantic labels or metric improvements assessed.",
+    "ParHAC has no exposed seed in this adapter and changed partitions across these repetitions. This audit does not estimate downstream classifier metric variation.",
+    "Upstream synchronous correlation is configured for fixed-ID deterministic execution.",
+    "Concurrent audit times are not an isolated performance benchmark.",
+    "The binary hash identifies this local build; source and toolchain pinning do not assert byte-identical rebuilds on other machines.",
+    "Raw graph inputs and repeat partitions remain outside version control. Source receipt hashes identify the original local receipts, which contain local paths omitted here."
+  ],
+  "schema_version": 1,
+  "scope": "Native build, adapter contract and label-free development partition stability evidence. No evaluation labels, held-out inputs or classification results are included.",
+  "source_receipts": [
+    {
+      "path": "runs/swarm-graph-native-build.json",
+      "sha256": "f509be0c8dd694d464724b27863ec2425003df126960a87c9969badda98e8ef6"
+    },
+    {
+      "path": "runs/swarm-graph-native-stability.json",
+      "sha256": "2ff8846c24e25eacaf22787cbeefdc4d41521bfa3b967fd658e5f78e488529ab"
+    }
+  ],
+  "stability": {
+    "aggregates": {
+      "correlation": {
+        "changed_runs_vs_saved_baseline": 0,
+        "graphs": 143,
+        "graphs_with_any_partition_change": 0,
+        "maximum_pairwise_disagreements_one_run": 0,
+        "mean_ari_vs_baseline": 1.0,
+        "minimum_ari_vs_baseline": 1.0,
+        "new_runs": 429,
+        "total_pairwise_disagreements_vs_baseline": 0,
+        "unique_partitions_per_graph_including_baseline": {
+          "1": 143
+        }
+      },
+      "parhac": {
+        "changed_runs_vs_saved_baseline": 138,
+        "graphs": 143,
+        "graphs_with_any_partition_change": 60,
+        "maximum_pairwise_disagreements_one_run": 99,
+        "mean_ari_vs_baseline": 0.9100514930694014,
+        "minimum_ari_vs_baseline": 0.24071991001124862,
+        "new_runs": 429,
+        "total_pairwise_disagreements_vs_baseline": 3295,
+        "unique_partitions_per_graph_including_baseline": {
+          "1": 83,
+          "2": 35,
+          "3": 9,
+          "4": 16
+        }
+      }
+    },
+    "baseline_native_receipts_verified": 286,
+    "baseline_runs": 286,
+    "comparison": "Canonicalize cluster IDs in first-node order; compare partition equivalence and adjusted Rand index. Baseline is saved first development run.",
+    "completed_utc": "2026-10-24T16:27:21.543184+00:00",
+    "configuration": {
+      "concurrent_subprocesses": 4,
+      "correlation_auxiliary_array": false,
+      "correlation_inner_iterations": 10,
+      "correlation_offset": 0,
+      "correlation_outer_iterations": 10,
+      "correlation_refinement": false,
+      "correlation_resolution": 0.1,
+      "correlation_synchronous": true,
+      "native_threads_per_call": 1,
+      "parhac_epsilon": 0.1,
+      "parhac_threshold": 0.3,
+      "repeats_per_graph_per_algorithm": 3
+    },
+    "elapsed_seconds": 17.50332837481983,
+    "new_runs": 858,
+    "scope": "Label-free repeat stability on development graph files only; no labels or held-out inputs opened.",
+    "selection": {
+      "graphs": 143,
+      "input_manifest_sha256": "59a1e8357964befe06da753f8a6dad0f0376bb579ba6d415c8e0d449ceae9988",
+      "max_graph_edges": 484,
+      "max_graph_nodes": 130,
+      "nodes": 3225,
+      "rule": "All development .edges files, ordered by SHA256(input bytes), filename tie-break. No subsampling.",
+      "undirected_edges": 9863
+    }
+  },
+  "upstream": {
+    "algorithm_sources_modified": false,
+    "archive_regular_files_compared": 213,
+    "archive_sha256": "1a11bcd2a8dc577691a9ae87206ac326dc06a48a26e5308cdcfc9768f3332688",
+    "archive_url": "https://codeload.github.com/google/graph-mining/tar.gz/dca52ed1c35ca530d11ea7f76b0bf74634cdeb5c",
+    "commit": "dca52ed1c35ca530d11ea7f76b0bf74634cdeb5c",
+    "repository": "https://github.com/google/graph-mining"
+  }
+}

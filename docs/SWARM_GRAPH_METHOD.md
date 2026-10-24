@@ -10,9 +10,12 @@ events and episode outcomes separately. A cluster identifier is not a diagnosis.
 The proposed improvement is a representation and evaluation methodology around
 existing graph algorithms. It is not a claim of a novel clustering algorithm,
 causal discovery from transcripts, or demonstrated superiority on held-out swarms.
-This change supplies a research protocol and a small executable reference for
-projection, repeated-evidence control and abstention. The full extraction,
-clustering and learned-classification study below remains to be run.
+This document supplies a research protocol and a small executable reference for
+projection, repeated-evidence control and abstention. A subsequent
+[real-trace evaluation](SWARM_GRAPH_EVALUATION.md) implements a narrower study:
+retrospective designated-step localization on 184 Who&When traces, using typed
+context and actual native Google clustering. It does not validate the full
+semantic extraction, evidence-lineage or causal-classification proposal below.
 
 This is a synthesis of established ideas, adapted to swarm evidence:
 [W3C PROV-DM](https://www.w3.org/TR/2013/REC-prov-dm-20130430/) distinguishes

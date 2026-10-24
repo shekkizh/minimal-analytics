@@ -1,0 +1,11 @@
+cc_binary(
+    name = "cluster",
+    srcs = ["cluster.cc"],
+    deps = [
+        "//in_memory/clustering:config_cc_proto",
+        "//in_memory/clustering:graph",
+        "//in_memory/clustering:in_memory_clusterer",
+        "//in_memory/clustering/correlation:parallel_correlation",
+        "//in_memory/clustering/hac:parhac",
+    ],
+)
