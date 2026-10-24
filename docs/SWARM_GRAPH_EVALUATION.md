@@ -21,8 +21,8 @@ flagged by the local model. No retuning followed this test.
 
 All arms below use their frozen validation-selected thresholds. `text` and
 `routed_graph` were the selected local and graph pipelines before test access.
-The native cluster arms did not improve over the selected routed model in this
-run; their standalone F1 results were close to the local baseline. This does not
+The native cluster arms did not achieve higher F1 than the selected routed model
+in this run; their standalone F1 results were close to the local baseline. This does not
 show that clustering is generally ineffective.
 
 | Arm | Validation F1 | Test precision | Test recall | Test F1 | Test ROC-AUC | Test AP |
