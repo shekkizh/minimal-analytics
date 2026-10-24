@@ -200,8 +200,12 @@ databases remain ignored by Git.
 The [swarm graph methodology](docs/SWARM_GRAPH_METHOD.md) builds on Google's
 graph-mining library with source-backed typed relations, observation cutoffs,
 evidence lineage, task-specific clustering projections and separate node
-classification. It includes a held-out evaluation protocol and an offline
-synthetic reference, not a demonstrated semantic improvement on real swarms.
+classification. The [real-trace graph evaluation](docs/SWARM_GRAPH_EVALUATION.md)
+compares local, typed, routed and native-cluster context on 184 Who&When histories,
+with a task-grouped split, frozen held-out predictions and uncertainty intervals.
+Its target is agreement with the upstream-designated error step, not exhaustive
+semantic correctness. Scientific dependencies and the native backend are optional;
+the core runtime and unit tests remain dependency-free.
 
 ```bash
 python3 scripts/demo_swarm_graph.py
