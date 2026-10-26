@@ -154,6 +154,17 @@ and reports how many findings fall outside that scope. Exact attribution compare
 the full set of cited events to the annotated set; extra supporting citations can
 lower this score even when they are relevant. Read the claims alongside the metrics.
 
+## Witness Archive and public swarm study
+
+The [complete Witness study](docs/WITNESS_STUDY.md) audits 125 Alignment Hub
+records and all 14,591 retained wiki revisions, compares context retrieval over
+every eligible revision, and runs source-only discovery over all 14.2 million
+characters of inserted and replacement text. Every discovered candidate is reviewed against
+original snapshots. Results distinguish structural access, model judgments and
+unknowns; they do not claim human-adjudicated semantic accuracy. The scripts also
+produce a local searchable evidence ledger. Raw sources and run artifacts stay
+outside Git.
+
 ## Scale and boundaries
 
 Ingestion, cutting, scheduling, and export stream through disk-backed SQLite;

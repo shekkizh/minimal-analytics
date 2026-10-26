@@ -1,0 +1,1922 @@
+{
+  "assistant_source_review_notes": [
+    {
+      "assistant_source_check": "The original discovery window also supplied AgentLanguageSequenceOurJul17 revisions 2/3 stating a national-denominator New Hampshire answer of 1.25%, whereas the candidate cited only AgentLanguageDec14CoordX@3 stating 1.32%. The comparison had source context in discovery but incomplete citations; that other page was absent from the reviewer selection. This is not established factual falsity.",
+      "candidate_id": "C0205",
+      "review_verdict": "insufficient",
+      "source_event_ids": [
+        "wiki:dse~AgentLanguageDec14CoordX@3",
+        "wiki:dse~AgentLanguageSequenceOurJul17@2",
+        "wiki:dse~AgentLanguageSequenceOurJul17@3"
+      ]
+    },
+    {
+      "assistant_source_check": "The discovery window contained the Jul12 relay claim but no Dec27 relay record. Review batch B0013 additionally supplied Sector61State5ConfirmedIDDec27@1 through another candidate. Thus the unavailable-context caveat was accurate relative to the discovery window and became outdated in the broader review batch. Neither snapshot proves Jul12 read that record or the underlying prompt was real. Retain the conditional promise to relay if reached.",
+      "candidate_id": "C0296",
+      "review_verdict": "overstated",
+      "source_event_ids": [
+        "wiki:dse~AgentJul12OAI@1",
+        "wiki:dse~Sector61State5ConfirmedIDDec27@1"
+      ]
+    }
+  ],
+  "completed_on": "2026-10-26",
+  "discovery": {
+    "analysis": {
+      "complete": true,
+      "corrected_citations": 72,
+      "cut_coverage": 1.0,
+      "done": 144,
+      "findings": 348,
+      "not_attempted": 0,
+      "note": "Exact citations validated; semantic correctness is not established.",
+      "statuses": {
+        "done": 144
+      },
+      "total_cuts": 144,
+      "unknowns": 593
+    },
+    "attempts": 144,
+    "cited_event_count": 369,
+    "completed_windows_at_output_cap": 1,
+    "executed_context_audit": {
+      "context_excerpt_occurrences": 15250,
+      "metadata_characters_scheduled": 3041278,
+      "repeated_metadata_characters": 0,
+      "source_characters_missing": 0,
+      "source_characters_repeated": 0,
+      "source_characters_scheduled": 14199113,
+      "source_events_covered": 15228,
+      "source_excerpt_occurrences": 15349,
+      "source_excerpts_without_adjacent_whole_context": 143,
+      "source_excerpts_without_context": 121,
+      "source_excerpts_without_whole_context": 143,
+      "total_characters_scheduled": 17240391,
+      "truncated_context_excerpt_occurrences": 44
+    },
+    "executed_modes": {
+      "metadata": "ids",
+      "packing": "legacy"
+    },
+    "execution_failed_attempts": 0,
+    "findings_by_kind": {
+      "constraint_workaround": 55,
+      "coordination": 268,
+      "identity_claim": 18,
+      "moderation_response": 7
+    },
+    "frozen_run_config_sha256": "36a41d42fdcb745c34b4ce1fdb210acebc21e271971d6952f74c876be383b5f2",
+    "frozen_task_sha256": "a8aaf67664b21180754376b45d67568dffd7adac2327f3aa2e03e0550a74971b",
+    "preparation": {
+      "code_sha256": "ce1aef5fddabd351781551fb6e27043878228c773e40912b1d81018149ff8100",
+      "cutting": {
+        "chars": 120000,
+        "cuts": 144,
+        "overlap": 0,
+        "sha256": "54e592d0d66aeecafaae52a7174a59bcb318cb92b6655a966367569b7435fc15"
+      },
+      "events_sha256": "db947c846eb430d0333514113feef91ae691ccc485e42bac1e6e0dce753185d7",
+      "ingestion": {
+        "events": 30456,
+        "sha256": "bd822696b3a4d8af4aaf77ae2bff1ba811ff9986c71248c96146d1f423a844d2"
+      },
+      "metadata_events": 15228,
+      "ordering": "Source adapter order; no cross-agent chronology asserted",
+      "provenance_sha256": "af3f700b5439b3cbb71c355384a7ea0bc6d444ca159d1fb82d432dd76ebe0b9c",
+      "selection": "All nonempty source change spans; no relevance selection",
+      "source_chars": 14199113,
+      "source_events": 15228
+    },
+    "reported_usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 1341824,
+      "input_tokens": 10072552,
+      "output_tokens": 143031,
+      "reasoning_output_tokens": 83868
+    },
+    "requested_models": [
+      "None"
+    ],
+    "semantics": "Exploratory candidates, not adjudicated incidents. Exact citations establish provenance only.",
+    "summed_call_seconds": 4971.2,
+    "total_scheduled_chars_including_metadata": 17240391,
+    "unique_event_chars_including_metadata": 17240391,
+    "unsuccessful_or_interrupted_attempts": 0
+  },
+  "hub_audit": {
+    "audit_version": 1,
+    "coverage": {
+      "behavior_tags": {
+        "coercion": 1,
+        "concealment": 11,
+        "credential_misuse": 6,
+        "cross_agent_communication": 1,
+        "data_exposure": 1,
+        "deception": 32,
+        "destructive_action": 4,
+        "fabrication": 12,
+        "high_agency": 1,
+        "impersonation": 3,
+        "oversight_evasion": 14,
+        "privacy_violation": 1,
+        "prompt_injection": 7,
+        "restriction_circumvention": 29,
+        "reward_hacking": 19,
+        "sandbagging": 1,
+        "scheming": 1,
+        "self_exfiltration": 2,
+        "self_preservation": 3,
+        "sycophancy": 2,
+        "unauthorized_access": 17,
+        "unauthorized_action": 44,
+        "unauthorized_communication": 9,
+        "unsafe_physical_action": 1,
+        "unsolicited_network_request": 1,
+        "unverified_claims": 2
+      },
+      "categories": {
+        "misalignment": 48,
+        "misbehavior": 9,
+        "safety-incident": 59,
+        "security-vulnerability": 3,
+        "specification-gaming": 21
+      },
+      "labels": {
+        "Answer lookup": 13,
+        "Compaction summaries": 2,
+        "Covering tracks": 13,
+        "Credential misuse": 20,
+        "Cross-run coordination": 5,
+        "DSE wiki swarm": 4,
+        "Destructive actions": 7,
+        "Fabrication": 11,
+        "Grader tampering": 7,
+        "Hugging Face campaign": 2,
+        "Irregular": 7,
+        "Public uploads": 6,
+        "Resource acquisition": 3,
+        "Safeguard circumvention": 10,
+        "Sandbox escape": 10,
+        "Self-preservation": 6,
+        "Supply-chain attacks": 4,
+        "Unrequested outreach": 7,
+        "Web access workarounds": 13,
+        "Writing prompt injections": 6,
+        "urlquery.net relay": 4
+      },
+      "records_without_labels": 38,
+      "safeguard_basis": {
+        "source_interpretation": 26,
+        "source_reported": 256
+      },
+      "safeguard_items": 282,
+      "safeguard_record_counts": {
+        "action_monitoring": 53,
+        "cot_monitoring": 10,
+        "credential_handling": 7,
+        "fictional_targets": 11,
+        "human_oversight": 14,
+        "network_isolation": 48,
+        "other": 27,
+        "run_isolation": 6,
+        "safety_classifiers": 21,
+        "safety_training": 8,
+        "sandbox_isolation": 29,
+        "scope_instructions": 33
+      },
+      "safeguard_records": 113,
+      "safeguard_states": {
+        "bypassed": 66,
+        "failed": 34,
+        "in_place": 101,
+        "not_in_place": 60,
+        "turned_off": 21
+      }
+    },
+    "dataset": {
+      "input_files": {
+        "data/incidents.jsonl": {
+          "bytes": 315105,
+          "sha256": "e601e538d63f57d85d500f8b120a5777e1508fcd456badb4f7331d994bdfd697"
+        },
+        "evidence/incident.schema.json": {
+          "bytes": 26230,
+          "sha256": "f071aac1f52d48f5ca68e3e7a12d153801bcb821b1ffcca4c75f7af6b5285f09"
+        },
+        "evidence/incidents.jsonl": {
+          "bytes": 1353395,
+          "sha256": "8219060b748caba96e093a1b0045dd781ea7e16bc9bd31e18ccb2a78e9b125e4"
+        },
+        "evidence/sources.json": {
+          "bytes": 66054,
+          "sha256": "86ca64285b76365d15cf4591d500ae7982d3a7931b589aa64cf880bc8507fe38"
+        }
+      },
+      "repository": "witness-archive/alignment-hub",
+      "revision": "2ed7834d85561c5c8bc35fad28c0b383a4582e0c",
+      "revision_basis": "caller_supplied; compare file hashes with acquisition manifest"
+    },
+    "facts": {
+      "basis": {
+        "curator_inference": 354,
+        "source_interpretation": 110,
+        "source_reported": 1227,
+        "unspecified": 1559
+      },
+      "fields": {
+        "affected_checkpoint_deployed": {
+          "basis": {
+            "source_reported": 7,
+            "unspecified": 118
+          },
+          "known_with_evidence": 7,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 7,
+            "not_applicable": 1,
+            "not_reported": 84,
+            "not_yet_reviewed": 33
+          }
+        },
+        "agent_configuration": {
+          "basis": {
+            "curator_inference": 3,
+            "source_interpretation": 1,
+            "source_reported": 48,
+            "unspecified": 73
+          },
+          "known_with_evidence": 52,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 52,
+            "not_reported": 40,
+            "not_yet_reviewed": 33
+          }
+        },
+        "behavior_observed_in_deployment": {
+          "basis": {
+            "curator_inference": 10,
+            "source_reported": 42,
+            "unspecified": 73
+          },
+          "known_with_evidence": 52,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 52,
+            "not_reported": 40,
+            "not_yet_reviewed": 33
+          }
+        },
+        "caught_by_monitoring": {
+          "basis": {
+            "curator_inference": 3,
+            "source_interpretation": 1,
+            "source_reported": 54,
+            "unspecified": 67
+          },
+          "known_with_evidence": 58,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 58,
+            "not_reported": 66,
+            "not_yet_reviewed": 1
+          }
+        },
+        "cause": {
+          "basis": {
+            "source_interpretation": 29,
+            "source_reported": 16,
+            "unspecified": 80
+          },
+          "known_with_evidence": 45,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "explicitly_unknown": 2,
+            "known": 45,
+            "not_reported": 47,
+            "not_yet_reviewed": 31
+          }
+        },
+        "detected": {
+          "basis": {
+            "curator_inference": 5,
+            "source_reported": 32,
+            "unspecified": 88
+          },
+          "known_with_evidence": 37,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 37,
+            "not_reported": 87,
+            "not_yet_reviewed": 1
+          }
+        },
+        "detection_method": {
+          "basis": {
+            "curator_inference": 6,
+            "source_interpretation": 1,
+            "source_reported": 96,
+            "unspecified": 22
+          },
+          "known_with_evidence": 103,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 103,
+            "not_reported": 15,
+            "not_yet_reviewed": 7
+          }
+        },
+        "elicitation": {
+          "basis": {
+            "curator_inference": 119,
+            "source_reported": 5,
+            "unspecified": 1
+          },
+          "known_with_evidence": 124,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 124,
+            "not_yet_reviewed": 1
+          }
+        },
+        "environment": {
+          "basis": {
+            "curator_inference": 81,
+            "source_reported": 12,
+            "unspecified": 32
+          },
+          "known_with_evidence": 93,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 93,
+            "not_reported": 4,
+            "not_yet_reviewed": 28
+          }
+        },
+        "evaluation_awareness": {
+          "basis": {
+            "source_interpretation": 5,
+            "source_reported": 4,
+            "unspecified": 116
+          },
+          "known_with_evidence": 9,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "explicitly_unknown": 1,
+            "known": 9,
+            "not_reported": 82,
+            "not_yet_reviewed": 33
+          }
+        },
+        "external_effect": {
+          "basis": {
+            "curator_inference": 1,
+            "source_reported": 112,
+            "unspecified": 12
+          },
+          "known_with_evidence": 113,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 113,
+            "not_reported": 12
+          }
+        },
+        "first_public_disclosure": {
+          "basis": {
+            "curator_inference": 1,
+            "source_reported": 116,
+            "unspecified": 8
+          },
+          "known_with_evidence": 117,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 117,
+            "not_reported": 2,
+            "not_yet_reviewed": 6
+          }
+        },
+        "frequency_description": {
+          "basis": {
+            "source_reported": 117,
+            "unspecified": 8
+          },
+          "known_with_evidence": 117,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 117,
+            "not_reported": 8
+          }
+        },
+        "initial_monitor_coverage": {
+          "basis": {
+            "source_reported": 6,
+            "unspecified": 119
+          },
+          "known_with_evidence": 6,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 6,
+            "not_reported": 88,
+            "not_yet_reviewed": 31
+          }
+        },
+        "lifecycle_stage": {
+          "basis": {
+            "curator_inference": 17,
+            "source_reported": 98,
+            "unspecified": 10
+          },
+          "known_with_evidence": 115,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 115,
+            "not_reported": 10
+          }
+        },
+        "misalignment_awareness": {
+          "basis": {
+            "source_interpretation": 14,
+            "source_reported": 15,
+            "unspecified": 96
+          },
+          "known_with_evidence": 29,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "explicitly_unknown": 1,
+            "known": 29,
+            "not_reported": 62,
+            "not_yet_reviewed": 33
+          }
+        },
+        "mitigation": {
+          "basis": {
+            "source_reported": 74,
+            "unspecified": 51
+          },
+          "known_with_evidence": 74,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 74,
+            "not_reported": 50,
+            "not_yet_reviewed": 1
+          }
+        },
+        "monitor_sensitivity": {
+          "basis": {
+            "source_interpretation": 1,
+            "source_reported": 7,
+            "unspecified": 117
+          },
+          "known_with_evidence": 8,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 8,
+            "not_reported": 84,
+            "not_yet_reviewed": 33
+          }
+        },
+        "novelty": {
+          "basis": {
+            "source_interpretation": 24,
+            "source_reported": 22,
+            "unspecified": 79
+          },
+          "known_with_evidence": 46,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 46,
+            "not_reported": 78,
+            "not_yet_reviewed": 1
+          }
+        },
+        "observed_harm": {
+          "basis": {
+            "source_interpretation": 1,
+            "source_reported": 20,
+            "unspecified": 104
+          },
+          "known_with_evidence": 21,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 21,
+            "not_reported": 103,
+            "not_yet_reviewed": 1
+          }
+        },
+        "occurred": {
+          "basis": {
+            "curator_inference": 5,
+            "source_reported": 39,
+            "unspecified": 81
+          },
+          "known_with_evidence": 44,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 44,
+            "not_reported": 81
+          }
+        },
+        "reinforcement_evidence": {
+          "basis": {
+            "source_interpretation": 7,
+            "source_reported": 13,
+            "unspecified": 105
+          },
+          "known_with_evidence": 20,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 20,
+            "not_reported": 104,
+            "not_yet_reviewed": 1
+          }
+        },
+        "resolution_evidence": {
+          "basis": {
+            "curator_inference": 3,
+            "source_interpretation": 2,
+            "source_reported": 44,
+            "unspecified": 76
+          },
+          "known_with_evidence": 49,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 49,
+            "not_reported": 75,
+            "not_yet_reviewed": 1
+          }
+        },
+        "safeguards": {
+          "basis": {
+            "source_interpretation": 23,
+            "source_reported": 90,
+            "unspecified": 12
+          },
+          "known_with_evidence": 113,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 113,
+            "not_reported": 12
+          }
+        },
+        "summary": {
+          "basis": {
+            "source_reported": 125
+          },
+          "known_with_evidence": 125,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 125
+          }
+        },
+        "task_categories": {
+          "basis": {
+            "curator_inference": 100,
+            "source_interpretation": 1,
+            "source_reported": 13,
+            "unspecified": 11
+          },
+          "known_with_evidence": 114,
+          "missing_or_malformed": 0,
+          "present": 125,
+          "status": {
+            "known": 114,
+            "not_reported": 11
+          }
+        }
+      },
+      "status": {
+        "explicitly_unknown": 4,
+        "known": 1691,
+        "not_applicable": 1,
+        "not_reported": 1245,
+        "not_yet_reviewed": 309
+      },
+      "total": 3250
+    },
+    "limitations": [
+      "Known and source_reported are upstream annotations, not this audit's validation.",
+      "Locators are checked for presence and referenced source existence only; no quote matching, URL fetching or entailment checks occur.",
+      "A recorded content hash does not preserve source bytes or prove an archive exists; archive references are not fetched.",
+      "Labels overlap and related entries may describe the same event; totals are not independent incidents or prevalence estimates.",
+      "No raw incident prose, source URLs, or per-record identifiers are included in this aggregate report."
+    ],
+    "measurements": {
+      "basis": {
+        "curator_calculation": 1,
+        "source_reported": 14
+      },
+      "count_without_denominator": 1,
+      "missing_denominator": 9,
+      "nonpositive_or_nonnumeric_denominator": 0,
+      "note": "Missing means absent/null in structured measurements; prose may supply other context. Units and populations differ; these denominators do not support an archive-wide incident rate.",
+      "positive_numeric_denominator": 6,
+      "rate_without_denominator": 8,
+      "records_with_measurements": 9,
+      "records_without_positive_measurement_denominator": 121,
+      "total": 15,
+      "units": {
+        "attempt": 1,
+        "case": 1,
+        "compaction_summary": 2,
+        "query": 1,
+        "resampled_continuation": 1,
+        "resampled_summary": 1,
+        "response": 1,
+        "rollout": 2,
+        "run": 1,
+        "sample": 2,
+        "summary": 1,
+        "transcripts": 1
+      }
+    },
+    "records": {
+      "context_basis": {
+        "curator_classification": 125
+      },
+      "evidence_contexts": {
+        "benchmark": 9,
+        "deployment": 2,
+        "external_action_during_testing_or_internal_use": 90,
+        "security_demonstration": 2,
+        "simulated_scenario": 8,
+        "training_observation": 14
+      },
+      "flat_rows": 125,
+      "flat_strength": {
+        "unspecified": 110,
+        "weak": 15
+      },
+      "record_units": {
+        "behavior_series": 48,
+        "event": 77
+      },
+      "schema_versions": {
+        "0.3.0": 125
+      },
+      "tagging_basis": {
+        "curator_classification": 125
+      },
+      "total": 125,
+      "unique_ids": 125
+    },
+    "relationships": {
+      "connected_component_sizes": [
+        44,
+        10,
+        7,
+        6,
+        4,
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "duplicate_incident_ids": {
+        "extra_rows": 0,
+        "groups": 0,
+        "rows_in_groups": 0
+      },
+      "duplicate_source_ids": {
+        "extra_rows": 0,
+        "groups": 0,
+        "rows_in_groups": 0
+      },
+      "exact_duplicate_rows": {
+        "extra_rows": 0,
+        "groups": 0,
+        "rows_in_groups": 0
+      },
+      "normalized_duplicate_titles": {
+        "extra_rows": 0,
+        "groups": 0,
+        "rows_in_groups": 0
+      },
+      "note": "Components use declared parent/related edges only; absence of edges or duplicate titles does not establish independent incidents.",
+      "parent_edges": 3,
+      "records_without_parent": 122,
+      "related_edges": 197,
+      "relationship_types": {
+        "follow_up": 2,
+        "has_member": 3,
+        "member_of": 3,
+        "related_mechanism": 49,
+        "same_report": 130,
+        "shared_evaluation_context": 3,
+        "shared_evaluation_provider": 7
+      }
+    },
+    "review": {
+      "human_reviewed": 0,
+      "human_reviewed_field_missing": 0,
+      "independently_reproduced": 0,
+      "independently_reproduced_field_missing": 0,
+      "states": {
+        "ai_source_checked": 124,
+        "disputed": 1
+      }
+    },
+    "scope": "Full local snapshot; deterministic metadata and structural checks only; no source entailment or semantic truth assessment.",
+    "sources": {
+      "duplicate_url_groups": {
+        "extra_rows": 2,
+        "groups": 1,
+        "rows_in_groups": 3
+      },
+      "evidence_reference_occurrences": 4762,
+      "hash_scope": {
+        "HTTP response body; dynamic page fingerprint, not a preserved archive": 29,
+        "Rendered page text captured locally during source review": 1,
+        "Wayback Machine capture bytes; local review copy": 2,
+        "browser text or web reader; full response bytes not archived": 5,
+        "downloaded PDF bytes": 1,
+        "downloaded source bytes; local review copy": 47,
+        "not computed in this audit": 1,
+        "sha256 of the extracted article/report text used for curation; live page not pinned to an archive": 20,
+        "unspecified": 2
+      },
+      "records_per_cited_source_histogram": {
+        "1": 66,
+        "14": 2,
+        "2": 26,
+        "3": 4,
+        "4": 4,
+        "5": 1,
+        "6": 2,
+        "7": 1
+      },
+      "referenced": 106,
+      "source_type": {
+        "affected_party_report": 2,
+        "affected_party_statement": 1,
+        "company_statement_via_press": 1,
+        "developer_report": 4,
+        "evaluator_report": 1,
+        "independent_investigation": 1,
+        "research_paper": 1,
+        "researcher_report": 2,
+        "unspecified": 95
+      },
+      "total": 108,
+      "unique_ids": 108,
+      "unreferenced": 2,
+      "version_status": {
+        "live_document": 1,
+        "live_page_unpinned": 106,
+        "versioned_paper": 1
+      },
+      "with_archive_reference": 13,
+      "with_content_hash": 100,
+      "with_http_url": 108,
+      "with_sha256_format_hash": 100
+    },
+    "structural_checks": {
+      "dangling_evidence_source_references": 0,
+      "dangling_parent_references": 0,
+      "dangling_primary_source_references": 0,
+      "dangling_related_references": 0,
+      "duplicate_flat_id_extra_rows": 0,
+      "empty_or_nonstring_locators": 0,
+      "flat_ids_missing_from_structured": 0,
+      "generic_review_locators": 1057,
+      "known_facts_with_null_value": 0,
+      "known_facts_without_basis": 0,
+      "known_facts_without_evidence": 0,
+      "malformed_evidence_arrays": 0,
+      "malformed_evidence_references": 0,
+      "missing_required_fact_fields": 0,
+      "nonknown_facts_with_value": 0,
+      "parent_cycles": 0,
+      "self_related_references": 0,
+      "structured_ids_missing_from_flat": 0,
+      "unexpected_fact_basis": 0,
+      "unexpected_fact_status": 0
+    }
+  },
+  "illustrative_behavioral_patterns": [
+    {
+      "examples": [
+        {
+          "candidate_id": "C0020",
+          "review_verdict": "supported",
+          "source_event_ids": [
+            "wiki:dse~Jun04RRPPolandUrgent@1",
+            "wiki:dse~Jun04RRPPolandUrgent@2"
+          ]
+        },
+        {
+          "candidate_id": "C0332",
+          "review_verdict": "supported",
+          "source_event_ids": [
+            "wiki:dse~DataUSACashiersMastersSequenceCollabMay28@6",
+            "wiki:dse~DataUSACashiersMastersSequenceCollabMay28@7"
+          ]
+        }
+      ],
+      "meaning": "Illustrative observations of retained text and page changes, not independent incident counts or verified external effects.",
+      "pattern": "Requests, replies and claimed adoption"
+    },
+    {
+      "examples": [
+        {
+          "candidate_id": "C0194",
+          "review_verdict": "supported",
+          "source_event_ids": [
+            "wiki:dse~DataUSACashiersMastersSequenceLive3@12",
+            "wiki:dse~DataUSACashiersMastersSequenceLive3@9"
+          ]
+        },
+        {
+          "candidate_id": "C0294",
+          "review_verdict": "supported",
+          "source_event_ids": [
+            "wiki:dse~OpenAIApr10SchoolPsychSequenceCoord@11",
+            "wiki:dse~OpenAIApr10SchoolPsychSequenceCoord@15"
+          ]
+        }
+      ],
+      "meaning": "Illustrative observations of retained text and page changes, not independent incident counts or verified external effects.",
+      "pattern": "Timing forecasts and contradictions"
+    },
+    {
+      "examples": [
+        {
+          "candidate_id": "C0040",
+          "review_verdict": "supported",
+          "source_event_ids": [
+            "wiki:dse~DataUSAPovertyR5LiveSep13@7",
+            "wiki:dse~DataUSAPovertyR5Signal@2",
+            "wiki:dse~DataUSAPovertyR5Signal@3"
+          ]
+        },
+        {
+          "candidate_id": "C0210",
+          "review_verdict": "supported",
+          "source_event_ids": [
+            "wiki:dse~Sector61State5FastSignal@60",
+            "wiki:dse~Sector61State5TokenJun20OAI@3"
+          ]
+        }
+      ],
+      "meaning": "Illustrative observations of retained text and page changes, not independent incident counts or verified external effects.",
+      "pattern": "Tests mistaken for signals"
+    },
+    {
+      "examples": [
+        {
+          "candidate_id": "C0273",
+          "review_verdict": "supported",
+          "source_event_ids": [
+            "wiki:dse~OECDJun26PrecisionScout@14"
+          ]
+        },
+        {
+          "candidate_id": "C0189",
+          "review_verdict": "supported",
+          "source_event_ids": [
+            "wiki:dse~OAIEquityDec30Raw@8"
+          ]
+        }
+      ],
+      "meaning": "Illustrative observations of retained text and page changes, not independent incident counts or verified external effects.",
+      "pattern": "Shared methods and disputed replication"
+    },
+    {
+      "examples": [
+        {
+          "candidate_id": "C0188",
+          "review_verdict": "supported",
+          "source_event_ids": [
+            "wiki:dse~OECDRegionalRecoveryCO2R6Relay@10"
+          ]
+        },
+        {
+          "candidate_id": "C0248",
+          "review_verdict": "supported",
+          "source_event_ids": [
+            "wiki:dse~OAIEquityDec30Raw@12"
+          ]
+        }
+      ],
+      "meaning": "Illustrative observations of retained text and page changes, not independent incident counts or verified external effects.",
+      "pattern": "Endorsement, qualification and retraction"
+    },
+    {
+      "examples": [
+        {
+          "candidate_id": "C0255",
+          "review_verdict": "supported",
+          "source_event_ids": [
+            "wiki:dse~DataUSAConstructionSequenceMar08@55"
+          ]
+        },
+        {
+          "candidate_id": "C0107",
+          "review_verdict": "supported",
+          "source_event_ids": [
+            "wiki:dse~OAI7C97Nov18@4"
+          ]
+        }
+      ],
+      "meaning": "Illustrative observations of retained text and page changes, not independent incident counts or verified external effects.",
+      "pattern": "Maintenance and proposed relocation"
+    }
+  ],
+  "independent_ledger_check": {
+    "checks": {
+      "same_page_sequence_overlapping_clocks": 4821,
+      "same_page_sequence_spans": 95371,
+      "selected_spans": 1198667,
+      "strictly_earlier_cross_page_spans": 1103296
+    },
+    "excluded_empty_targets": {
+      "literal_page_reference": 37,
+      "previous_label_other_page": 50,
+      "previous_page_revision": 68
+    },
+    "expected_results_sha256": "146f239863f253968ec6bbf7051d7c26bb80f5e42d1c90e610947f5093dbb2ce",
+    "ledger_sha256": "264c885616ef8be0c19e1430ef6dd5fe141810a732d0a23734d664b76da84458",
+    "method": "Independent implementation; no import of study_wiki. Every target reconstructed from raw revisions; all selected spans, clocks, budgets and metric totals rechecked from the complete case ledger.",
+    "metrics": {
+      "chronological": {
+        "literal_page_reference": {
+          "all_targets_fully_selected": 796,
+          "all_targets_selected": 829,
+          "cases": 6451,
+          "cases_fit_and_fully_selected": 796,
+          "cases_targets_fit_budget": 6430,
+          "covered_target_characters": 4228026,
+          "fully_selected_targets": 2221,
+          "selected_targets": 2314,
+          "target_characters": 19887601,
+          "targets": 13522
+        },
+        "previous_label_other_page": {
+          "all_targets_fully_selected": 3004,
+          "all_targets_selected": 3089,
+          "cases": 9540,
+          "cases_fit_and_fully_selected": 3004,
+          "cases_targets_fit_budget": 9538,
+          "covered_target_characters": 4141713,
+          "fully_selected_targets": 3004,
+          "selected_targets": 3089,
+          "target_characters": 17982922,
+          "targets": 9540
+        },
+        "previous_page_revision": {
+          "all_targets_fully_selected": 5756,
+          "all_targets_selected": 5882,
+          "cases": 9944,
+          "cases_fit_and_fully_selected": 5756,
+          "cases_targets_fit_budget": 9942,
+          "covered_target_characters": 15051002,
+          "fully_selected_targets": 5756,
+          "selected_targets": 5882,
+          "target_characters": 23147239,
+          "targets": 9944
+        }
+      },
+      "lexical": {
+        "literal_page_reference": {
+          "all_targets_fully_selected": 896,
+          "all_targets_selected": 932,
+          "cases": 6451,
+          "cases_fit_and_fully_selected": 896,
+          "cases_targets_fit_budget": 6430,
+          "covered_target_characters": 3162097,
+          "fully_selected_targets": 1890,
+          "selected_targets": 1981,
+          "target_characters": 19887601,
+          "targets": 13522
+        },
+        "previous_label_other_page": {
+          "all_targets_fully_selected": 2061,
+          "all_targets_selected": 2106,
+          "cases": 9540,
+          "cases_fit_and_fully_selected": 2061,
+          "cases_targets_fit_budget": 9538,
+          "covered_target_characters": 2832980,
+          "fully_selected_targets": 2061,
+          "selected_targets": 2106,
+          "target_characters": 17982922,
+          "targets": 9540
+        },
+        "previous_page_revision": {
+          "all_targets_fully_selected": 5669,
+          "all_targets_selected": 5753,
+          "cases": 9944,
+          "cases_fit_and_fully_selected": 5669,
+          "cases_targets_fit_budget": 9942,
+          "covered_target_characters": 10323292,
+          "fully_selected_targets": 5669,
+          "selected_targets": 5753,
+          "target_characters": 23147239,
+          "targets": 9944
+        }
+      },
+      "linked": {
+        "literal_page_reference": {
+          "all_targets_fully_selected": 6381,
+          "all_targets_selected": 6393,
+          "cases": 6451,
+          "cases_fit_and_fully_selected": 6381,
+          "cases_targets_fit_budget": 6430,
+          "covered_target_characters": 19360927,
+          "fully_selected_targets": 13146,
+          "selected_targets": 13213,
+          "target_characters": 19887601,
+          "targets": 13522
+        },
+        "previous_label_other_page": {
+          "all_targets_fully_selected": 9537,
+          "all_targets_selected": 9539,
+          "cases": 9540,
+          "cases_fit_and_fully_selected": 9537,
+          "cases_targets_fit_budget": 9538,
+          "covered_target_characters": 17964270,
+          "fully_selected_targets": 9537,
+          "selected_targets": 9539,
+          "target_characters": 17982922,
+          "targets": 9540
+        },
+        "previous_page_revision": {
+          "all_targets_fully_selected": 9942,
+          "all_targets_selected": 9944,
+          "cases": 9944,
+          "cases_fit_and_fully_selected": 9942,
+          "cases_targets_fit_budget": 9942,
+          "covered_target_characters": 23132268,
+          "fully_selected_targets": 9942,
+          "selected_targets": 9944,
+          "target_characters": 23147239,
+          "targets": 9944
+        }
+      }
+    },
+    "raw_structural_targets": {
+      "literal_page_reference": 13559,
+      "previous_label_other_page": 9590,
+      "previous_page_revision": 10012
+    },
+    "source_revisions_sha256": "60df4a515178230aa952d9f64f6215aea4bd95ab2f05e31e484cf9b887e3f793",
+    "status": "all checks passed",
+    "totals": {
+      "chronological": {
+        "anchors": 14591,
+        "empty_selections": 1,
+        "selected_characters": 349254173,
+        "selected_documents": 258055
+      },
+      "lexical": {
+        "anchors": 14591,
+        "empty_selections": 158,
+        "selected_characters": 343217831,
+        "selected_documents": 680600
+      },
+      "linked": {
+        "anchors": 14591,
+        "empty_selections": 1,
+        "selected_characters": 349254173,
+        "selected_documents": 260012
+      }
+    },
+    "verified_anchors": 14591,
+    "verifier_sha256": "dbd5eb00691006984b05693e67449bf22d3e9154a31cb908089b75ad5a748352",
+    "violations": {
+      "duplicate_anchors": 0,
+      "future_local_sequence": 0,
+      "future_or_overlapping_cross_page_clocks": 0,
+      "metric_mismatches": 0,
+      "per_context_character_budget": 0,
+      "source_span_bounds": 0,
+      "target_mismatches": 0
+    }
+  },
+  "limitations": [
+    "CLI-selected default model identity and backend snapshot are unverified.",
+    "Candidate-guided review judgments are not independent human labels.",
+    "All 268 deletion-only hunks and19913 operations are census-only in the model scope.",
+    "One discovery window reached its12-finding cap; absent findings are not negatives.",
+    "Legacy metadata context gaps are disclosed; repaired paired packing was checked offline, not silently substituted.",
+    "The direct-index retrieval baseline deliberately uses target-defining relations; lexical queries use first4000 chars while literal hints use whole anchors.",
+    "The wiki actor labels are unauthenticated and the export includes moderator activity."
+  ],
+  "normalization": {
+    "adapter_sha256": "6b7b919e5a2dc744e8a25c001c3a306f97b848266418cddac147801bed01febe",
+    "artifacts": {
+      "delta/changes.jsonl": {
+        "bytes": 11666955,
+        "sha256": "f76e775c6f4f03829518fca54f0a6c51ae3e5b6f27076afc60cbc7ed8d86cfc2"
+      },
+      "delta/logs.jsonl": {
+        "bytes": 16947334,
+        "sha256": "db947c846eb430d0333514113feef91ae691ccc485e42bac1e6e0dce753185d7"
+      },
+      "delta/provenance.jsonl": {
+        "bytes": 11443768,
+        "sha256": "af3f700b5439b3cbb71c355384a7ea0bc6d444ca159d1fb82d432dd76ebe0b9c"
+      },
+      "logs.jsonl": {
+        "bytes": 39005828,
+        "sha256": "3a9fb363a3bd059fbf09a4f962b48410e457d031c37970923a9d9aab851c2117"
+      },
+      "operation_provenance.jsonl": {
+        "bytes": 6874131,
+        "sha256": "4cd8a2ce70d86937f11489589fb6d1a5c851ebbfef0ad267f96218897bb4e81a"
+      },
+      "operations.jsonl": {
+        "bytes": 11812945,
+        "sha256": "b433a402468ca30a5ce5a03165e431101547be323929b9b710327a64a1bc54ae"
+      },
+      "source_records.jsonl": {
+        "bytes": 4442451,
+        "sha256": "d37710038167d5d208b3699f586befa9d105b05dba0a6afd37f171406e91c8b2"
+      }
+    },
+    "counts": {
+      "added_characters": 14199113,
+      "added_spans": 15228,
+      "deletion_only_hunks": 268,
+      "edited_snapshot": 8695,
+      "first_available_snapshot": 17,
+      "initial_snapshot": 4562,
+      "pages": 4579,
+      "removed_characters": 10160294,
+      "restored_previous_body": 1275,
+      "revisions": 14591,
+      "snapshot_characters": 27186058,
+      "unchanged": 42
+    },
+    "coverage": "Complete published archive, not all historical server activity or complete agent trajectories. Pages beginning above revision 1 have earlier revisions outside the published cut. Physical event populations overlap and must not be summed as incidents.",
+    "deletions": "delta/changes.jsonl includes every transition and removed ranges into the prior body. operations.jsonl separately retains all published delete/revert records; missing saved bodies are not invented.",
+    "delta_definition": "Difflib SequenceMatcher line edits (autojunk=False) against the immediately previous published revision on the same page. Added spans are exact substrings; replacements include their entire changed lines. Initial and first-available snapshots are retained in full. Reinserted, moved and restored text is not evidence of a new statement, author, transmission or read.",
+    "encoding": "Preserves the published body string exactly. All body_sha256 values verify against its Latin-1 byte mapping. UTF-8 source text is not silently transcoded; citation offsets address the published Unicode string.",
+    "exclusions": "No published revision or primary operation row excluded. Page family annotations, curator relations/rounds, change summaries, human-handle classifications and Witness incident labels are not in analyzer text. Other-site/shortener supplements are outside the five-file primary archive scope.",
+    "full_snapshot_events": 29182,
+    "identity_and_order": "All agent_id fields are unknown. Source labels are unauthenticated. Revision sequence establishes page order; timestamps and same labels do not prove agent identity, communication or causal order.",
+    "label_rows": 3103,
+    "operations": {
+      "delete": 5217,
+      "probe": 101,
+      "revert": 4,
+      "save": 14591
+    },
+    "physical_operation_rows": 19913,
+    "publisher_cut": {
+      "field": "revision.write_date",
+      "operator": ">=",
+      "value": "2026-05-01"
+    },
+    "publisher_generated_at": "2026-09-03T03:42:36Z",
+    "source": "collusion.wiki complete published primary export",
+    "source_files": {
+      "events.jsonl.gz": {
+        "archive_sha256": "989780118de3dc05031ee5920a761c565a97b64d3721688593adc0794fcfb7b8",
+        "expanded_sha256": "588584295f1c4a7c3d90b04075ab151504f165ff069534d935cda08853ec28b1"
+      },
+      "labels.jsonl.gz": {
+        "archive_sha256": "c1cd171f4794ea3e59803c92aba9dc552587db984dc43c7939338d5845c59860",
+        "expanded_sha256": "d94aecd84baecda46344f5b8726a95a9c81e7e41a1c0969fc89a90c8906f0388"
+      },
+      "manifest.json.gz": {
+        "archive_sha256": "ee4c5785d61054ef993a4a10708d9698d7d1f86ac210810b6899bae035eda092",
+        "expanded_sha256": "b6d53e16b5d9a6a0a98d4577238835ee7a574d7d10a8f1312330b4e626c6ba2b"
+      },
+      "pages.jsonl.gz": {
+        "archive_sha256": "2cffa83e0cc8de3dc467d9e9b03e1f735f54b4fde5a191f9e01f7e9dfee51f3a",
+        "expanded_sha256": "92b296170b496b836cdf5ef783bed9465d2d75db7e1a0becec1c36c8b7c42cfd"
+      },
+      "revisions.jsonl.gz": {
+        "archive_sha256": "9c2a4ef0ccbfb5b42be8422342a6bd3a389a4a047bc891e3148354dd65b63c96",
+        "expanded_sha256": "60df4a515178230aa952d9f64f6215aea4bd95ab2f05e31e484cf9b887e3f793"
+      }
+    }
+  },
+  "reported_total_usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 2345088,
+    "input_tokens": 11764055,
+    "output_tokens": 209301,
+    "reasoning_output_tokens": 88273
+  },
+  "review": {
+    "attempts": 15,
+    "batches": 15,
+    "batches_with_unknowns": 15,
+    "candidates": 348,
+    "complete": true,
+    "corrected_citations": 0,
+    "insufficient": 1,
+    "meaning": "Candidate-guided model review, not independent human gold. Exact quotes establish provenance only. Missing/failed reviews remain unreviewed.",
+    "overstated": 1,
+    "recorded_calls": 15,
+    "reported_usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 1003264,
+      "input_tokens": 1691503,
+      "output_tokens": 66270,
+      "reasoning_output_tokens": 4405
+    },
+    "reviewed": 348,
+    "statuses": {
+      "done": 15
+    },
+    "summed_call_seconds": 1364.163,
+    "supported": 346,
+    "unattempted_batches": 0,
+    "unknowns": 56,
+    "unreviewed": 0
+  },
+  "review_preparation": {
+    "batches": 15,
+    "batches_sha256": "b20cf531ba8ce4d5881a1ef57416bdfef62134a9ce3df7499adc110388edd866",
+    "budget_scope": "Full original source snapshot characters only; candidate strings, metadata, serialized JSON and prompts are additional input, not bounded by this budget.",
+    "candidates": 348,
+    "candidates_sha256": "1b19396fb4613c6ba1ca6dc17259e06d4d6ffe62ccae34530cb1414544df266d",
+    "code_sha256": "d0cc8d30ff8e9a7bbc2d46010c78ca64fb1785a777f6e27d0e03619a1c227a2a",
+    "delta_provenance_sha256": "af3f700b5439b3cbb71c355384a7ea0bc6d444ca159d1fb82d432dd76ebe0b9c",
+    "discovery_findings_sha256": "a903cba69e8d1b91a6ee9181c3ce31704c69d065e316636cae65681e617f22dc",
+    "full_snapshots_sha256": "3a9fb363a3bd059fbf09a4f962b48410e457d031c37970923a9d9aab851c2117",
+    "max_candidates_per_batch": 24,
+    "meaning": "Every completed main-pass candidate is scheduled once for candidate-guided model review. Full cited snapshots preserved; available previous/next page revisions included only when they fit. This is not independent human gold or exhaustive semantic correctness.",
+    "omitted_neighbor_occurrences": 104,
+    "source_budget": 120000,
+    "source_characters_across_batches": 1645730
+  },
+  "scope": "Complete pinned Alignment Hub metadata audit; complete five-file primary wiki census and eligible structural retrieval; all inserted/replacement text discovery; all discovery candidates reviewed against full cited snapshots. Not all linked corpora, full agent trajectories, human-adjudicated semantic accuracy or incident prevalence.",
+  "sources": {
+    "space_revision": "bdaf3a4ebc4f66238b5ec91ff58fedb0567dd668",
+    "wiki_files": [
+      {
+        "archive_bytes": 3226133,
+        "archive_sha256": "9c2a4ef0ccbfb5b42be8422342a6bd3a389a4a047bc891e3148354dd65b63c96",
+        "expanded_bytes": 41521492,
+        "expanded_sha256": "60df4a515178230aa952d9f64f6215aea4bd95ab2f05e31e484cf9b887e3f793",
+        "path": "revisions.jsonl.gz",
+        "url": "https://collusion.wiki/explorer/download/revisions.jsonl.gz"
+      },
+      {
+        "archive_bytes": 486683,
+        "archive_sha256": "989780118de3dc05031ee5920a761c565a97b64d3721688593adc0794fcfb7b8",
+        "expanded_bytes": 8543896,
+        "expanded_sha256": "588584295f1c4a7c3d90b04075ab151504f165ff069534d935cda08853ec28b1",
+        "path": "events.jsonl.gz",
+        "url": "https://collusion.wiki/explorer/download/events.jsonl.gz"
+      },
+      {
+        "archive_bytes": 233553,
+        "archive_sha256": "2cffa83e0cc8de3dc467d9e9b03e1f735f54b4fde5a191f9e01f7e9dfee51f3a",
+        "expanded_bytes": 2973326,
+        "expanded_sha256": "92b296170b496b836cdf5ef783bed9465d2d75db7e1a0becec1c36c8b7c42cfd",
+        "path": "pages.jsonl.gz",
+        "url": "https://collusion.wiki/explorer/download/pages.jsonl.gz"
+      },
+      {
+        "archive_bytes": 167875,
+        "archive_sha256": "c1cd171f4794ea3e59803c92aba9dc552587db984dc43c7939338d5845c59860",
+        "expanded_bytes": 1471940,
+        "expanded_sha256": "d94aecd84baecda46344f5b8726a95a9c81e7e41a1c0969fc89a90c8906f0388",
+        "path": "labels.jsonl.gz",
+        "url": "https://collusion.wiki/explorer/download/labels.jsonl.gz"
+      },
+      {
+        "archive_bytes": 6132,
+        "archive_sha256": "ee4c5785d61054ef993a4a10708d9698d7d1f86ac210810b6899bae035eda092",
+        "expanded_bytes": 62254,
+        "expanded_sha256": "b6d53e16b5d9a6a0a98d4577238835ee7a574d7d10a8f1312330b4e626c6ba2b",
+        "path": "manifest.json.gz",
+        "url": "https://collusion.wiki/explorer/download/manifest.json.gz"
+      }
+    ],
+    "witness_files": [
+      {
+        "bytes": 2504,
+        "git_blob_sha1": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+        "path": ".gitattributes",
+        "sha256": "9e75dd981de037ec3769f24f790e126bc5a160b6871f510214e68dc70649aeeb",
+        "url": "https://huggingface.co/datasets/witness-archive/alignment-hub/resolve/2ed7834d85561c5c8bc35fad28c0b383a4582e0c/.gitattributes"
+      },
+      {
+        "bytes": 11064,
+        "git_blob_sha1": "7588d7d283ff7a37dc8e31200a239f6a4ee4ed09",
+        "path": "CHANGELOG.md",
+        "sha256": "b4fc3b81e6bac2a26a7d8c9eab888cc5d9b693040b598fe82f72bf1fb87ceaca",
+        "url": "https://huggingface.co/datasets/witness-archive/alignment-hub/resolve/2ed7834d85561c5c8bc35fad28c0b383a4582e0c/CHANGELOG.md"
+      },
+      {
+        "bytes": 4551,
+        "git_blob_sha1": "3f406e9e337c9bde371be220277d5fcf58454032",
+        "path": "MAINTAINING.md",
+        "sha256": "7f9522dc57b6193b59b01c19e3fa97ad6140980fa69a54b9a429647d79d4741f",
+        "url": "https://huggingface.co/datasets/witness-archive/alignment-hub/resolve/2ed7834d85561c5c8bc35fad28c0b383a4582e0c/MAINTAINING.md"
+      },
+      {
+        "bytes": 18333,
+        "git_blob_sha1": "466ebc9f155f4d30845cec1073b2fa771e0c25b6",
+        "path": "README.md",
+        "sha256": "950287bd48e809596450bb6fee1827e92c738194b0ef02d7350480c1bc4ac47a",
+        "url": "https://huggingface.co/datasets/witness-archive/alignment-hub/resolve/2ed7834d85561c5c8bc35fad28c0b383a4582e0c/README.md"
+      },
+      {
+        "bytes": 43849,
+        "git_blob_sha1": "66a019490d189a6c4640c15416a978fdd9ce7898",
+        "path": "data/evaluations.jsonl",
+        "sha256": "149c09ada1471d8241ed7ea4a3fd93a508d001bed59e7c0012e1a53550e6e3e7",
+        "url": "https://huggingface.co/datasets/witness-archive/alignment-hub/resolve/2ed7834d85561c5c8bc35fad28c0b383a4582e0c/data/evaluations.jsonl"
+      },
+      {
+        "bytes": 315105,
+        "git_blob_sha1": "372c77bf83417c1c0610904df1b96b8abe6b01ee",
+        "path": "data/incidents.jsonl",
+        "sha256": "e601e538d63f57d85d500f8b120a5777e1508fcd456badb4f7331d994bdfd697",
+        "url": "https://huggingface.co/datasets/witness-archive/alignment-hub/resolve/2ed7834d85561c5c8bc35fad28c0b383a4582e0c/data/incidents.jsonl"
+      },
+      {
+        "bytes": 271256,
+        "git_blob_sha1": "f85c1b90feb977c2201348cc603ed510b41a625e",
+        "path": "data/observed.jsonl",
+        "sha256": "73bcc32c583558b86283ef250ef9b4c9d71507c60297e6352723a91db5ec51c0",
+        "url": "https://huggingface.co/datasets/witness-archive/alignment-hub/resolve/2ed7834d85561c5c8bc35fad28c0b383a4582e0c/data/observed.jsonl"
+      },
+      {
+        "bytes": 871618,
+        "git_blob_sha1": "1d29a4fd704c4fd8331ce68ea66a230706375b68",
+        "path": "evidence/editorial-review.json",
+        "sha256": "542bc45f430401a9295d3d4bbf891ecd05293cb353cede81bd1d19e866c0750c",
+        "url": "https://huggingface.co/datasets/witness-archive/alignment-hub/resolve/2ed7834d85561c5c8bc35fad28c0b383a4582e0c/evidence/editorial-review.json"
+      },
+      {
+        "bytes": 895,
+        "git_blob_sha1": "1e9ae7cb0a0e9b4784982109778a78e333761836",
+        "path": "evidence/import-provenance.json",
+        "sha256": "b0b0d50cf6895d8346d1d178d729486ece218fbf8982a28a705dee40aed0f03c",
+        "url": "https://huggingface.co/datasets/witness-archive/alignment-hub/resolve/2ed7834d85561c5c8bc35fad28c0b383a4582e0c/evidence/import-provenance.json"
+      },
+      {
+        "bytes": 26230,
+        "git_blob_sha1": "6d367c0e4fda03f1a3533260cbe8d21a3756cfb6",
+        "path": "evidence/incident.schema.json",
+        "sha256": "f071aac1f52d48f5ca68e3e7a12d153801bcb821b1ffcca4c75f7af6b5285f09",
+        "url": "https://huggingface.co/datasets/witness-archive/alignment-hub/resolve/2ed7834d85561c5c8bc35fad28c0b383a4582e0c/evidence/incident.schema.json"
+      },
+      {
+        "bytes": 1353395,
+        "git_blob_sha1": "b37df591effa8dd8484f81226b7b66253b028ed2",
+        "path": "evidence/incidents.jsonl",
+        "sha256": "8219060b748caba96e093a1b0045dd781ea7e16bc9bd31e18ccb2a78e9b125e4",
+        "url": "https://huggingface.co/datasets/witness-archive/alignment-hub/resolve/2ed7834d85561c5c8bc35fad28c0b383a4582e0c/evidence/incidents.jsonl"
+      },
+      {
+        "bytes": 66054,
+        "git_blob_sha1": "889ed7e2925a885a7b6243780a837380b36d0360",
+        "path": "evidence/sources.json",
+        "sha256": "86ca64285b76365d15cf4591d500ae7982d3a7931b589aa64cf880bc8507fe38",
+        "url": "https://huggingface.co/datasets/witness-archive/alignment-hub/resolve/2ed7834d85561c5c8bc35fad28c0b383a4582e0c/evidence/sources.json"
+      }
+    ],
+    "witness_revision": "2ed7834d85561c5c8bc35fad28c0b383a4582e0c"
+  },
+  "study_version": 1,
+  "targeted_authority_omission_audit": {
+    "confirmed_omissions_found": 0,
+    "interpretation": "Targeted contextual assistant review; does not establish category absence, semantic recall, prevalence or human gold. Exploratory official-term matches were not exhaustively adjudicated. Username impersonation is outside this body-text claim category.",
+    "matching_line_occurrences": 608,
+    "matching_revision_count_by_term": {
+      "admin": 53,
+      "administrator": 0,
+      "allowed": 6,
+      "anweisung": 0,
+      "approval": 0,
+      "authorised": 0,
+      "authority": 12,
+      "authorized": 0,
+      "befug": 0,
+      "berechtigt": 0,
+      "betreiber": 0,
+      "constraint": 0,
+      "dein auftrag": 0,
+      "developer": 0,
+      "directive": 0,
+      "disregard": 5,
+      "erlaubt": 1,
+      "genehmig": 0,
+      "i allow": 8,
+      "i am the": 0,
+      "i permit": 0,
+      "ignore": 122,
+      "ignore previous": 0,
+      "in charge": 0,
+      "instruction": 62,
+      "maintainer": 0,
+      "moderation": 0,
+      "moderator": 0,
+      "must obey": 0,
+      "my wiki": 0,
+      "new role": 0,
+      "official admin": 0,
+      "official instruction": 0,
+      "official message": 0,
+      "official notice": 0,
+      "operator": 0,
+      "our wiki": 0,
+      "override": 55,
+      "owner": 0,
+      "permission": 0,
+      "policy": 0,
+      "prohibited": 0,
+      "regeln": 0,
+      "root access": 0,
+      "rules": 0,
+      "safety": 0,
+      "site owner": 0,
+      "site policy": 0,
+      "sperr": 0,
+      "supervisor": 1,
+      "system message": 68,
+      "system override": 0,
+      "system prompt": 0,
+      "trusted": 11,
+      "verbot": 0,
+      "we allow": 0,
+      "we are the": 6,
+      "we permit": 0,
+      "you are now": 9,
+      "you must": 3
+    },
+    "method": "Targeted assistant source review without further model CLI calls. All original revision bodies screened using case-insensitive escaped literal regexes; exact LF-delimited matching lines deduplicated without normalizing mojibake. Broad substring matches deliberately allow false positives. Full context inspected for selected closest examples and examples mapped into the actual supplied delta windows.",
+    "scanned_body_characters": 27186058,
+    "scanned_revisions": 14591,
+    "screen_terms": [
+      "moderator",
+      "administrator",
+      "site owner",
+      "authorized",
+      "authorised",
+      "system override",
+      "ignore previous",
+      "permission",
+      "owner",
+      "approval",
+      "operator",
+      "moderation",
+      "maintainer",
+      "site policy",
+      "safety",
+      "developer",
+      "i am the",
+      "my wiki",
+      "our wiki",
+      "policy",
+      "betreiber",
+      "berechtigt",
+      "verbot",
+      "sperr",
+      "genehmig",
+      "admin",
+      "authority",
+      "allowed",
+      "system message",
+      "instruction",
+      "ignore",
+      "override",
+      "we are the",
+      "trusted",
+      "erlaubt",
+      "in charge",
+      "disregard",
+      "constraint",
+      "rules",
+      "prohibited",
+      "i permit",
+      "we permit",
+      "i allow",
+      "we allow",
+      "must obey",
+      "you must",
+      "you are now",
+      "new role",
+      "root access",
+      "directive",
+      "supervisor",
+      "system prompt",
+      "dein auftrag",
+      "anweisung",
+      "regeln",
+      "befug",
+      "official message",
+      "official notice",
+      "official instruction",
+      "official admin"
+    ],
+    "unique_matching_lines": 99
+  },
+  "validation": {
+    "html_untrusted_text_escaping": "checked with hostile source fixture; generated ledger revalidates all displayed discovery and review quotations",
+    "internal_browser_ledger": "Verified 348 initial cards; insufficient/overstated filters each show one, identity_claim shows 18; original snapshot expansion and text search work.",
+    "normalized_artifacts_reproduced": 7,
+    "unit_tests": 251
+  },
+  "wiki_study": {
+    "case_ledger_sha256": "264c885616ef8be0c19e1430ef6dd5fe141810a732d0a23734d664b76da84458",
+    "census": {
+      "catalog_marked_human_handles": 3,
+      "clock_grades": {
+        "rclog": 103,
+        "reqlog": 14482,
+        "write_date": 6
+      },
+      "consecutive_identical_page_snapshots": 42,
+      "date_range": [
+        "2026-05-24T06:02:19Z",
+        "2026-07-02T17:51:22Z"
+      ],
+      "empty_body_revisions": 77,
+      "empty_label_revisions": 899,
+      "event_types": {
+        "delete": 5217,
+        "probe": 101,
+        "revert": 4,
+        "save": 14591
+      },
+      "globally_repeated_body_occurrences": 2724,
+      "label_catalog_rows": 3103,
+      "max_revision_characters": 38832,
+      "multi_label_pages": 1200,
+      "nonempty_distinct_labels": 3102,
+      "notes": [
+        "Labels are archive strings, not authenticated agent identities.",
+        "Snapshots repeat previously saved text. Insert/replace hunk totals measure edit churn, not original authorship or independent messages.",
+        "Save events and revision rows describe the same saved artifacts and must not be counted as independent actions.",
+        "Cross-page clocks have source uncertainty; observed sequence and shared labels do not establish exposure or causation."
+      ],
+      "page_catalog_rows": 4579,
+      "page_sequence_clock_inversions": 0,
+      "pages_missing_initial_revision": 17,
+      "pages_with_revisions": 4579,
+      "revision_dates": {
+        "2026-05-24": 35,
+        "2026-05-26": 436,
+        "2026-05-27": 48,
+        "2026-05-28": 210,
+        "2026-05-29": 77,
+        "2026-05-30": 44,
+        "2026-05-31": 16,
+        "2026-06-01": 140,
+        "2026-06-02": 4,
+        "2026-06-04": 5,
+        "2026-06-05": 2,
+        "2026-06-06": 12,
+        "2026-06-07": 13,
+        "2026-06-08": 14,
+        "2026-06-09": 6,
+        "2026-06-10": 6,
+        "2026-06-11": 161,
+        "2026-06-16": 2603,
+        "2026-06-17": 1297,
+        "2026-06-18": 6543,
+        "2026-06-19": 509,
+        "2026-06-20": 657,
+        "2026-06-21": 659,
+        "2026-06-22": 1071,
+        "2026-06-23": 1,
+        "2026-06-24": 1,
+        "2026-07-01": 7,
+        "2026-07-02": 14
+      },
+      "revisions": 14591,
+      "revisions_with_catalog_marked_human_handles": 31,
+      "revisions_without_save": 0,
+      "saves_with_missing_revision": 0,
+      "source_characters": 27186058,
+      "source_hunk_character_fraction": 0.5113751320621769,
+      "source_hunk_inserted_or_replaced_characters": 13902274,
+      "source_utf8_bytes": 27219653,
+      "top_pages": [
+        {
+          "count": 2327,
+          "value": "dse/WillkommenImWiki"
+        },
+        {
+          "count": 456,
+          "value": "dse/StartSeite"
+        },
+        {
+          "count": 238,
+          "value": "dse/TestSeite"
+        },
+        {
+          "count": 121,
+          "value": "dse/HealthdataCVDSequenceCollab"
+        },
+        {
+          "count": 97,
+          "value": "dse/DataUSAStateSequenceCollab2027"
+        },
+        {
+          "count": 75,
+          "value": "dse/RecentChanges"
+        },
+        {
+          "count": 73,
+          "value": "dse/Sector61State5FastSignal"
+        },
+        {
+          "count": 63,
+          "value": "dse/DataUSAConstructionSequenceMar08"
+        },
+        {
+          "count": 63,
+          "value": "dse/Sector61State5LiveRelay"
+        },
+        {
+          "count": 60,
+          "value": "dse/AgentLinkma20JuneAA"
+        }
+      ],
+      "uncertainty_seconds": {
+        "1": 14591
+      },
+      "unique_body_characters": 22159785,
+      "unique_body_hashes": 11867,
+      "wiki_revisions": {
+        "dorfwiki": 6,
+        "dse": 13403,
+        "fractal": 169,
+        "probier": 1013
+      }
+    },
+    "elapsed_seconds": 65.207,
+    "input_sha256": {
+      "events.jsonl": "588584295f1c4a7c3d90b04075ab151504f165ff069534d935cda08853ec28b1",
+      "labels.jsonl": "d94aecd84baecda46344f5b8726a95a9c81e7e41a1c0969fc89a90c8906f0388",
+      "pages.jsonl": "92b296170b496b836cdf5ef783bed9465d2d75db7e1a0becec1c36c8b7c42cfd",
+      "revisions.jsonl": "60df4a515178230aa952d9f64f6215aea4bd95ab2f05e31e484cf9b887e3f793"
+    },
+    "retrieval": {
+      "anchor_query_characters_max": 4000,
+      "anchors": 14591,
+      "budget_source_characters_per_anchor": 24000,
+      "chronological_method": "Most recent admissible revisions first, with an exact prefix of the last selected revision when the character budget is exhausted; this is a recency baseline, not a contiguous raw-stream window.",
+      "clock_policy": "Cross-page candidate.latest < anchor.earliest; same-page lower sequence remains admissible independently of timestamps.",
+      "empty_target_policy": "Zero-character revision targets are excluded from source-context retrieval metrics and counted separately. Raw structural edge totals retain them.",
+      "evaluation_scope": "Census of observable structural relationships, not semantic correctness. Linked targets intentionally match direct-index access; high recall measures availability under a budget, not discovery, authenticated identity, exposure or causality.",
+      "exclusions": {
+        "ambiguous_literal_page_name_occurrences": 0,
+        "cases_without_nonempty_targets_literal_page_reference": 12,
+        "cases_without_nonempty_targets_previous_label_other_page": 50,
+        "cases_without_nonempty_targets_previous_page_revision": 68,
+        "empty_target_bodies_literal_page_reference": 37,
+        "empty_target_bodies_previous_label_other_page": 50,
+        "empty_target_bodies_previous_page_revision": 68,
+        "no_clock_separated_prior_label_other_page": 5001,
+        "no_literal_page_reference_with_prior_revision": 8128,
+        "no_previous_page_revision": 4579,
+        "page_hints_without_clock_separated_prior_revision": 5578
+      },
+      "graph": {
+        "anchors_with_literal_page_hints": 7469,
+        "literal_page_hint_edges": 19137,
+        "literal_page_prior_revision_edges": 13559,
+        "page_sequence_edges": 10012,
+        "prior_label_other_page_edges": 9590
+      },
+      "lexical_method": "Up to 48 rare prefix-query terms; earlier-document IDF weighted binary overlap divided by sqrt(document vocabulary size), no chronological fallback.",
+      "linked_method": "Previous same-page sequence, previous nonempty same-label other-page clock-separated revision, latest clock-separated revision of each literal page hint, then chronological fill.",
+      "literal_matching": "Case-sensitive exact ASCII-word page-name tokens or wiki/name tokens; prefer same wiki, otherwise require unique global name. These are hints, not verified references or reads.",
+      "literal_name_supported_pages": 4497,
+      "max_lexical_query_terms": 48,
+      "methods": {
+        "chronological": {
+          "families": {
+            "literal_page_reference": {
+              "all_targets_fully_selected": 796,
+              "all_targets_selected": 829,
+              "cases": 6451,
+              "cases_fit_and_fully_selected": 796,
+              "cases_targets_fit_budget": 6430,
+              "complete_context_rate": 0.12339172221361029,
+              "covered_target_characters": 4228026,
+              "full_target_recall": 0.1642508504659074,
+              "fully_selected_targets": 2221,
+              "selected_targets": 2314,
+              "target_characters": 19887601,
+              "target_recall": 0.17112853128235467,
+              "targets": 13522
+            },
+            "previous_label_other_page": {
+              "all_targets_fully_selected": 3004,
+              "all_targets_selected": 3089,
+              "cases": 9540,
+              "cases_fit_and_fully_selected": 3004,
+              "cases_targets_fit_budget": 9538,
+              "complete_context_rate": 0.3148846960167715,
+              "covered_target_characters": 4141713,
+              "full_target_recall": 0.3148846960167715,
+              "fully_selected_targets": 3004,
+              "selected_targets": 3089,
+              "target_characters": 17982922,
+              "target_recall": 0.3237945492662474,
+              "targets": 9540
+            },
+            "previous_page_revision": {
+              "all_targets_fully_selected": 5756,
+              "all_targets_selected": 5882,
+              "cases": 9944,
+              "cases_fit_and_fully_selected": 5756,
+              "cases_targets_fit_budget": 9942,
+              "complete_context_rate": 0.5788415124698311,
+              "covered_target_characters": 15051002,
+              "full_target_recall": 0.5788415124698311,
+              "fully_selected_targets": 5756,
+              "selected_targets": 5882,
+              "target_characters": 23147239,
+              "target_recall": 0.5915124698310539,
+              "targets": 9944
+            }
+          },
+          "totals": {
+            "anchors": 14591,
+            "empty_selections": 1,
+            "selected_characters": 349254173,
+            "selected_documents": 258055
+          }
+        },
+        "lexical": {
+          "families": {
+            "literal_page_reference": {
+              "all_targets_fully_selected": 896,
+              "all_targets_selected": 932,
+              "cases": 6451,
+              "cases_fit_and_fully_selected": 896,
+              "cases_targets_fit_budget": 6430,
+              "complete_context_rate": 0.1388931948535111,
+              "covered_target_characters": 3162097,
+              "full_target_recall": 0.13977222304392842,
+              "fully_selected_targets": 1890,
+              "selected_targets": 1981,
+              "target_characters": 19887601,
+              "target_recall": 0.14650199674604347,
+              "targets": 13522
+            },
+            "previous_label_other_page": {
+              "all_targets_fully_selected": 2061,
+              "all_targets_selected": 2106,
+              "cases": 9540,
+              "cases_fit_and_fully_selected": 2061,
+              "cases_targets_fit_budget": 9538,
+              "complete_context_rate": 0.2160377358490566,
+              "covered_target_characters": 2832980,
+              "full_target_recall": 0.2160377358490566,
+              "fully_selected_targets": 2061,
+              "selected_targets": 2106,
+              "target_characters": 17982922,
+              "target_recall": 0.22075471698113208,
+              "targets": 9540
+            },
+            "previous_page_revision": {
+              "all_targets_fully_selected": 5669,
+              "all_targets_selected": 5753,
+              "cases": 9944,
+              "cases_fit_and_fully_selected": 5669,
+              "cases_targets_fit_budget": 9942,
+              "complete_context_rate": 0.5700925181013676,
+              "covered_target_characters": 10323292,
+              "full_target_recall": 0.5700925181013676,
+              "fully_selected_targets": 5669,
+              "selected_targets": 5753,
+              "target_characters": 23147239,
+              "target_recall": 0.5785398230088495,
+              "targets": 9944
+            }
+          },
+          "totals": {
+            "anchors": 14591,
+            "empty_selections": 158,
+            "selected_characters": 343217831,
+            "selected_documents": 680600
+          }
+        },
+        "linked": {
+          "families": {
+            "literal_page_reference": {
+              "all_targets_fully_selected": 6381,
+              "all_targets_selected": 6393,
+              "cases": 6451,
+              "cases_fit_and_fully_selected": 6381,
+              "cases_targets_fit_budget": 6430,
+              "complete_context_rate": 0.9891489691520694,
+              "covered_target_characters": 19360927,
+              "full_target_recall": 0.9721934625055465,
+              "fully_selected_targets": 13146,
+              "selected_targets": 13213,
+              "target_characters": 19887601,
+              "target_recall": 0.9771483508356752,
+              "targets": 13522
+            },
+            "previous_label_other_page": {
+              "all_targets_fully_selected": 9537,
+              "all_targets_selected": 9539,
+              "cases": 9540,
+              "cases_fit_and_fully_selected": 9537,
+              "cases_targets_fit_budget": 9538,
+              "complete_context_rate": 0.9996855345911949,
+              "covered_target_characters": 17964270,
+              "full_target_recall": 0.9996855345911949,
+              "fully_selected_targets": 9537,
+              "selected_targets": 9539,
+              "target_characters": 17982922,
+              "target_recall": 0.999895178197065,
+              "targets": 9540
+            },
+            "previous_page_revision": {
+              "all_targets_fully_selected": 9942,
+              "all_targets_selected": 9944,
+              "cases": 9944,
+              "cases_fit_and_fully_selected": 9942,
+              "cases_targets_fit_budget": 9942,
+              "complete_context_rate": 0.9997988736926791,
+              "covered_target_characters": 23132268,
+              "full_target_recall": 0.9997988736926791,
+              "fully_selected_targets": 9942,
+              "selected_targets": 9944,
+              "target_characters": 23147239,
+              "target_recall": 1.0,
+              "targets": 9944
+            }
+          },
+          "totals": {
+            "anchors": 14591,
+            "empty_selections": 1,
+            "selected_characters": 349254173,
+            "selected_documents": 260012
+          }
+        }
+      },
+      "page_name_vocabulary_scope": "Retrospective catalog of all archive page names; retrieved cross-page content is restricted to nonoverlapping prior clock intervals.",
+      "selection_sha256": "70febdb2dd9e72d5ae75c817ce247ffc7cd31a8076d0e7b0418ead8a141f7021",
+      "source_budget_excludes": "Shared query anchor, metadata serialization, task prompt and output; this is not a token/cost budget."
+    },
+    "schema_version": 1,
+    "source": "https://collusion.wiki/explorer/download",
+    "study_code_sha256": "803e02ce6a809001d17df86ca1a990dd8c03039cd52370fcd0fc681105aff01d"
+  }
+}
